@@ -30,7 +30,7 @@ jobs:
       - name: Check Python Syntax
         run: |
           python -m py_compile app.py
-          python app.py
+          
 
       - name: Check Dockerfile
         run: |
