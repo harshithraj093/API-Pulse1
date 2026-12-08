@@ -1,0 +1,209 @@
+
+{
+  "info": {
+    "name": "API Pulse Automated Testing",
+    "description": "Complete automated API testing collection for API Pulse using Postman and Newman.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - Get Login Page",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login page returns HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "var loginHtml = pm.response.text();",
+              "var csrfInput = loginHtml.match(/<input\\b[^>]*\\bname=[\"']csrf_token[\"'][^>]*>/i);",
+              "var csrfValue = csrfInput ? csrfInput[0].match(/\\bvalue=[\"']([^\"']+)[\"']/i) : null;",
+              "",
+              "pm.test('CSRF token is available', function () {",
+              "    pm.expect(csrfValue).to.not.equal(null);",
+              "});",
+              "",
+              "if (csrfValue) {",
+              "    pm.collectionVariables.set('csrfToken', csrfValue[1]);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "email",
+              "value": "{{email}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "text"
+            },
+            {
+              "key": "csrf_token",
+              "value": "{{csrfToken}}",
+              "type": "text"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login request returns HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "var loginHtml = pm.response.text();",
+              "",
+              "pm.test('Login succeeds without invalid credentials', function () {",
+              "    pm.expect(loginHtml).not.to.include('Invalid email or password');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - GET API Test",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"https://jsonplaceholder.typicode.com/posts/1\",\n  \"method\": \"GET\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/run"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('GET API request returns HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "var getResult = pm.response.json();",
+              "",
+              "pm.test('GET API execution is successful', function () {",
+              "    pm.expect(getResult.success).to.eql(true);",
+              "});",
+              "",
+              "pm.test('GET API result is PASS', function () {",
+              "    pm.expect(getResult.result).to.eql('PASS');",
+              "});",
+              "",
+              "pm.test('GET API response status is 200', function () {",
+              "    pm.expect(getResult.status_code).to.eql(200);",
+              "});",
+              "",
+              "pm.test('GET API response time is valid', function () {",
+              "    pm.expect(getResult.response_time).to.be.a('number');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - POST API Test",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"https://jsonplaceholder.typicode.com/posts\",\n  \"method\": \"POST\",\n  \"body\": {\n    \"title\": \"API Pulse Automated Test\",\n    \"body\": \"Testing using Postman and Newman\",\n    \"userId\": 1\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/run"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('POST API request returns HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "var postResult = pm.response.json();",
+              "",
+              "pm.test('POST API execution is successful', function () {",
+              "    pm.expect(postResult.success).to.eql(true);",
+              "});",
+              "",
+              "pm.test('POST API result is PASS', function () {",
+              "    pm.expect(postResult.result).to.eql('PASS');",
+              "});",
+              "",
+              "pm.test('POST API response status is 201', function () {",
+              "    pm.expect(postResult.status_code).to.eql(201);",
+              "});",
+              "",
+              "pm.test('POST API response time is valid', function () {",
+              "    pm.expect(postResult.response_time).to.be.a('number');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
