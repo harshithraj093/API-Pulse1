@@ -1,0 +1,3430 @@
+<!DOCTYPE html>
+<html lang="en" style="overflow-y: scroll;">
+<head>
+  <meta charset="UTF-8">
+  <title>Newman Summary Report</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.1.2/styles/default.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/v/bs4/dt-1.10.18/datatables.min.css"/>
+
+<style>
+code.renderMarkdown table, code.renderMarkdown th, code.renderMarkdown td {
+    border: 1px solid black;
+    width: max-content;
+    padding: .75rem;
+}
+
+.theme-dark {
+    --background-color: #222;
+    --bg-card-deck: #444444;
+    --text-color: #ccd2d8;
+    --tab-border: solid 1px #444;
+    --success: #3c9372;
+    --failure: #c24a3f;
+    --warning: #d28c23;
+    --info: #4083b6;
+    --badge-outline: #3c9372;
+    --badge-bg: #cdd3db;
+    --badge-text: #ccd2d9;
+    --failure-row: #c24a3f;
+    --warning-row: #d28c23;
+    --card-bg: #444;
+    --card-footer: #4f5758;
+    --form-input: #ececb5;
+    --hov-text: #d2dae5;
+    --h4-text: #ccd1d9;
+}
+
+.theme-light {
+    --tab-border: solid 1px #fff;
+    --text-color: #000000;
+    --success: #42a745;
+    --failure: #dc3544;
+    --warning: #f4c10b;
+    --info: #49a1b8;
+    --badge-outline: #040411;
+    --badge-bg: #f8f9fa;
+    --badge-text: #fff;
+    --failure-row: #f5c6cb;
+    --warning-row: #ffeeba;
+    --card-bg: #f7f7f7;
+    --hov-text: #fff;
+    --h4-text: #ffffff;
+}
+
+body {
+  padding-top:30px;
+  background-color: var(--background-color)!important;
+  color: var(--text-color);
+}
+
+#execution-data {
+  padding: 10px;
+  border: var(--tab-border);
+  border-top: none;
+}
+
+.nav-tabs {
+  padding-top: 10px;
+  height: 105px;
+  overflow-y: auto;
+}
+
+body.theme-dark .card-header {
+    background-color: #444;
+}
+
+body.theme-light .card-header {
+    background-color: #f7f7f7;
+}
+
+.card-footer {
+    padding: .75rem 1.25rem;
+    background-color: var(--card-footer);
+}
+
+.card-deck {
+    background-color: var(--bg-card-deck)!important;
+}
+.form-control {
+    background: var(--form-input);
+}
+
+.custom-tab {
+  padding: 10px 15px;
+  margin-right: 0px;
+  height: 47px;
+  width: 69px;
+  text-align: center;
+  border: var(--tab-border);
+  border-bottom: none;
+  cursor:pointer;
+}
+
+body.theme-dark .text-white {
+    color: #ccd2d9!important;
+}
+h4 {
+    color: var(--h4-text);
+}
+
+body.theme-dark h1 {
+    color: #ccd2da;
+}
+
+body.theme-dark .bg-light>td {
+    background: #4f5858!important;
+}
+
+body.theme-dark .hljs {
+    background: #0a0a0ab0!important;
+    color: #8d8787!important;
+}
+
+.bg-info {
+    background-color: var(--info)!important;
+}
+.bg-success {
+    background-color: var(--success)!important;
+}
+
+.alert-success {
+    background-color: var(--success)!important;
+}
+
+.alert-warning {
+    background-color: var(--warning)!important;
+}
+
+.alert-info {
+    background-color: var(--info)!important;
+}
+
+.bg-warning {
+    background-color: var(--warning)!important;
+}
+
+.badge-warning {
+    color: var(--badge-text)!important;
+    background-color: var(--warning)!important;
+}
+
+.table-warning>td {
+    background-color: var(--warning-row);
+}
+
+.alert-danger {
+    background-color: var(--failure)!important;
+}
+
+body.theme-dark .alert-dark {
+    background-color: #636467!important;
+}
+
+body.theme-dark .text-dark {
+    color: #d1dae4!important;
+}
+
+body.theme-dark .badge-light {
+    color: #212529;
+    background-color: #cdd3db;
+}
+
+body.theme-light .badge-light {
+    color: #212529;
+    background-color: #f8f9fa;
+}
+body.theme-light .bg-danger {
+    background-color: var(--failure)!important;
+}
+
+body.theme-dark .bg-danger {
+    background-color: var(--failure)!important;
+}
+
+.table-danger>td {
+    background-color: var(--failure-row);
+}
+
+body.theme-dark .table .thead-light th {
+    background-color: #4f5858!important;
+    border-color: #dee2e6!important;
+    color: #ccd2d8!important;
+}
+
+.itPassed {
+  background: var(--success);
+  color: white;
+}
+.itFailed {
+  background: var(--failure);
+  color: white;
+}
+
+.resultsInfoPass {
+  color: var(--success);
+  padding-top: 4px;
+}
+
+.resultsInfoFail {
+  color: var(--failure);
+  padding-top: 4px;
+}
+
+.badge-outline-success {
+  color: var(--success);
+  border: 1px solid var(--success);
+  background-color: transparent;
+}
+
+.badge-outline {
+  color: var(--badge-outline);
+  border: 1px solid var(--badge-outline);
+  background-color: transparent;
+}
+
+.btn-outline-success {
+    color: var(--success)!important;
+    border-color: var(--success)!important;
+}
+
+.backToTop:hover {
+  background-color: var(--success);
+  border-color: var(--success);
+  color: var(--hov-text)!important;
+}
+
+.btn-outline-success:hover {
+  background-color: var(--success);
+  border-color: var(--success);
+  color: var(--hov-text)!important;
+}
+
+.btn-outline-secondary {
+  background-color: var(--success)!important;
+  color: var(--hov-text)!important;
+}
+
+body.theme-dark .env-heading {
+    color: #ccd2d9!important;
+}
+
+body, html {
+  height:100%;
+}
+
+.card {
+  overflow:hidden;
+}
+
+body.theme-dark .card-body {
+    background-color: #444;
+}
+
+body.theme-light .card-body {
+    background-color: #f7f7f7;
+}
+
+body.theme-dark .card-body .bg-danger {
+    background-color: var(--failure)!important;
+}
+
+body.theme-light .card-body .bg-danger {
+    background-color: var(--failure)!important;
+}
+
+.card-body .rotate {
+  z-index: 8;
+  float: right;
+  height: 100%;
+}
+
+.card-body .rotate i {
+  color: #14141426;
+  position: absolute;
+  left: 0;
+  left: auto;
+  right: -10px;
+  bottom: 0;
+  display: block;
+  -webkit-transform: rotate(-44deg);
+  -moz-transform: rotate(-44deg);
+  -o-transform: rotate(-44deg);
+  -ms-transform: rotate(-44deg);
+  transform: rotate(-44deg);
+}
+
+.dyn-height {
+  max-height:350px;
+  overflow-y:auto;
+}
+
+.nav-pills .nav-link.active {
+  background-color: transparent!important;
+}
+
+.backToTop {
+  display: none;
+  position: fixed;
+  bottom: 10px;
+  right: 20px;
+  z-index: 99;
+  font-size: 15px;
+  outline: none;
+  cursor: pointer;
+  padding: 15px;
+  border-radius: 4px;
+}
+
+.card-header .fa {
+  transition: .3s transform ease-in-out;
+}
+.card-header .collapsed .fa {
+  transform: rotate(90deg);
+}
+
+.single-line-tabs {
+  padding-top: 10px;
+  height: 60px;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* The switch - the box around the slider */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 20px;
+}
+
+/* Hide default HTML checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The slider */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 0px;
+  bottom: 4px;
+  top: 0;
+  bottom: 0;
+  margin: auto 0;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+  box-shadow: 0 0px 15px #2020203d;
+  background: white;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+input:checked + .slider {
+  background-color: #4083b6;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #4083b6;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(24px);
+  -ms-transform: translateX(24px);
+  transform: translateX(24px);
+  background: white;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+table.dataTable td, table.dataTable tr {
+    vertical-align: middle;
+}
+
+body.theme-dark code {
+    color: #ccd2d8!important;
+}
+
+body.theme-light code {
+    color: #000000!important;
+}
+
+.text-wrap {
+    word-wrap: break-word; 
+    min-width: 600px; 
+    max-width: 600px; 
+    white-space: normal;
+}
+
+</style>
+</head>
+<body class="theme-dark">
+<script>
+    function setTheme(themeName) {
+        localStorage.setItem('theme', themeName);
+        document.body.className = themeName;
+    }
+
+    function toggleTheme() {
+        if (localStorage.getItem('theme') === 'theme-light') {
+            setTheme('theme-dark');
+        } else {
+            setTheme('theme-light');
+        }
+    }
+</script>
+  <div class="container">
+        <div class="container">
+            <label>Light</label>
+            <label id="switch" class="switch">
+                <input type="checkbox" onchange="toggleTheme()" id="slider">
+                <span class="slider round"></span>
+            </label>
+            <label>Dark</label>
+        </div>
+        <div class="card">
+        <div class="card-header">
+            <ul class="nav nav-pills mb-3 nav-justified" id="pills-tab" role="tablist">
+            <li class="nav-item bg-info active" data-toggle="tooltip" title="Click to view the Summary">
+                <a class="nav-link text-white" id="pills-summary-tab" data-toggle="pill" href="#pills-summary" role="tab" aria-controls="pills-summary" aria-selected="true">Summary</a>
+            </li>
+            <li class="nav-item bg-success" data-toggle="tooltip" title="Click to view the Requests">
+                <a class="nav-link text-white" id="pills-requests-tab" data-toggle="pill" href="#pills-requests" role="tab" aria-controls="pills-requests" aria-selected="false">Total Requests <span class="badge badge-light">4</span></a>
+            </li>
+            <li class="nav-item bg-danger" data-toggle="tooltip" title="Click to view the Failed Tests">
+                <a class="nav-link text-white" id="pills-failed-tab" data-toggle="pill" href="#pills-failed" role="tab" aria-controls="pills-failed" aria-selected="false">Failed Tests <span class="badge badge-light">0</span></a>
+            </li>
+            <li class="nav-item bg-warning" data-toggle="tooltip" title="Click to view the Skipped Tests">
+                <a class="nav-link text-white" id="pills-skipped-tab" data-toggle="pill" href="#pills-skipped" role="tab" aria-controls="pills-skipped" aria-selected="false">Skipped Tests <span class="badge badge-light">0</span></a>
+            </li>
+            </ul>
+        <div class="tab-content" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-summary" role="tabcard" aria-labelledby="pills-summary-tab">
+<div class="row">
+  <div class="col-md-9 col-lg-12 main">
+   <h1 class="display-2 text-center">Newman Run Dashboard</h1>
+   <h5 class="text-center">Tuesday, 08 December 2026 21:47:59</h5>
+   <div class="row">
+    <div class="col-lg-3 col-md-6">
+     <div class="card text-white card-success">
+      <div class="card-body bg-success">
+       <div class="rotate">
+        <i class="fa fa-retweet fa-5x"></i>
+       </div>
+       <h6 class="text-uppercase">Total Iterations</h6>
+       <h1 class="display-1">1</h1>
+      </div>
+     </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+     <div class="card text-white card-danger">
+      <div class="card-body bg-success">
+       <div class="rotate">
+        <i class="fa fa-list fa-4x"></i>
+       </div>
+       <h6 class="text-uppercase">Total Assertions</h6>
+       <h1 class="display-1">14</h1>
+      </div>
+     </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+     <div class="card text-white card-info">
+      <div class="card-body bg-success">
+       <div class="rotate">
+        <i class="fa fa-plus-circle fa-5x"></i>
+       </div>
+       <h6 class="text-uppercase">Total Failed Tests</h6>
+       <h1 class="display-1">0</h1>
+      </div>
+     </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+     <div class="card text-white card-warning">
+      <div class="card-body bg-success">
+       <div class="rotate">
+        <i class="fa fa-share fa-5x"></i>
+       </div>
+       <h6 class="text-uppercase">Total Skipped Tests</h6>
+       <h1 class="display-1">0</h1>
+      </div>
+     </div>
+    </div>
+   </div>
+   <hr>
+    <div class="row">
+    <div class="col">
+        <div class="row">
+        <div class="col-sm-12 mb-3">
+            <div class="card border-info">
+                <div class="card-body">
+                <h5 class="card-title text-uppercase text-white text-center bg-info">File Information</h5>
+                <span><i class="fas fa-file-code"></i></span><strong> Collection:</strong> API Pulse Automated Testing<br>
+                
+                <span><i class="fas fa-file-code"></i></span><strong> Environment:</strong> API Pulse Local<br>
+                </div>
+            </div>
+        </div>
+        </div>
+        <div class="row">
+        <div class="col-sm-12 mb-3">
+            <div class="card border-info">
+                <div class="card-body">
+                <h5 class="card-title text-uppercase text-white text-center bg-info">Collection Description</h5>
+                <div class="dyn-height">
+                    <code class="renderMarkdown">Complete automated API testing collection for API Pulse using Postman and Newman.</code>
+                </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        <div class="row">
+        <div class="col-sm-12 mb-3">
+            <div class="card border-info">
+                <div class="card-body">
+                <h5 class="card-title text-uppercase text-white text-center bg-info">Timings and Data</h5>
+                <span><i class="fas fa-stopwatch"></i></span><strong> Total run duration:</strong> 1414ms<br>
+                <span><i class="fas fa-database"></i></span><strong> Total data received:</strong> 34.39KB<br>
+                <span><i class="fas fa-stopwatch"></i></span><strong> Average response time:</strong> 281ms<br>
+                </div>
+            </div>
+        </div>
+        </div>
+        <div class="row">
+        <div class="col-sm-12 mb-3">
+            <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="thead-inverse">
+                    <tr class="text-center">
+                        <th class="text-uppercase">Summary Item</th>
+                        <th class="text-uppercase">Total</th>
+                        <th class="text-uppercase">Failed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Requests</td>
+                        <td class="text-center">4</td>
+                        <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <td>Prerequest Scripts</td>
+                        <td class="text-center">0</td>
+                        <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <td>Test Scripts</td>
+                        <td class="text-center">4</td>
+                        <td class="text-center">0</td>
+                    </tr>
+                    <tr class="">
+                        <td>Assertions</td>
+                        <td class="text-center">14</td>
+                        <td class="text-center">0</td>
+                    </tr>
+                    <tr class="">
+                        <td>Skipped Tests</td>
+                        <td class="text-center">0</td>
+                        <td class="text-center">-</td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+        </div>
+    <hr>
+   </div>
+   </div>
+  </div>
+ </div>
+        </div>
+            <div class="tab-pane fade" id="pills-failed" role="tabcard" aria-labelledby="pills-failed-tab">
+                <button id="topOfFailuresScreen" class="btn btn-outline-success btn-sm backToTop" onclick="topFunction()">Go To Top</button>
+
+                <div class="alert alert-success text-uppercase text-center">
+                     <br><br><h1 class="text-center">There are no failed tests <span><i class="far fa-thumbs-up"></i></span></h1><br><br>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="pills-skipped" role="tabcard" aria-labelledby="pills-skipped-tab">
+                <button id="topOfSkippedScreen" class="btn btn-outline-success btn-sm backToTop" onclick="topFunction()">Go To Top</button>
+
+                <div class="alert alert-success text-uppercase text-center">
+                    <br><br><h1 class="text-center">There are no skipped tests <span><i class="far fa-thumbs-up"></i></span></h1><br><br>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="pills-requests" role="tabcard" aria-labelledby="pills-requests-tab">
+
+            <button id="topOfRequestsScreen" class="btn btn-outline-success btn-sm backToTop" onclick="topFunction()">Go To Top</button>
+
+            <div class="btn-group float-right" role="group" aria-label="Button Group">
+                <button id="openAll" class="btn btn-outline-success btn-sm float-right" style="text-align: center; width: 140px;">Expand Folders</button>
+                <button id="openAllRequests" class="btn btn-outline-success btn-sm float-right" style="text-align: center; width: 140px;">Expand Requests</button>
+            </div>
+
+    <div class="text-uppercase" id="execution-menu">
+        <h5>1 Iteration available to view</h5>
+        
+        <nav class="table-responsive">
+        <ul class="nav single-line-tabs" id="iterationList">
+        </ul>
+        </nav>
+    </div>
+    <h6 class="text-uppercase text-muted" id="iterationSelected" style="padding-top: 10px;"></h6>
+	<div class="tab-content" id="execution-data">
+            <div id="folder-6af7ede7-6588-4735-99ed-6f33c2d43f6a" class="card-deck iteration-0">
+            <div class="row iteration-0">
+                <div class="col-sm-12 mb-3 iteration-0">
+                <div class="card iteration-0">
+                    <div class="card-header  bg-success iteration-0">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-6af7ede7-6588-4735-99ed-6f33c2d43f6a" aria-expanded="false" aria-controls="collapse" id="requests-6af7ede7-6588-4735-99ed-6f33c2d43f6a" class="collapsed text-white z-block">
+                    Iteration: 1 - 01 - Get Login Page <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
+                </a>
+                    </div>
+                    <div id="collapse-6af7ede7-6588-4735-99ed-6f33c2d43f6a" class="collapse" aria-labelledby="requests-6af7ede7-6588-4735-99ed-6f33c2d43f6a">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request Method:</strong> <span class="badge-outline-success badge badge-success"> GET</span><br>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="http://127.0.0.1:5000/login" target="_blank">http://127.0.0.1:5000/login</a><br>
+                                    </div>
+                                </div>
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 200 - OK</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 38ms</span><br>
+                                    <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 4.61KB</span><br>
+                                    <hr>
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
+                                    <div>
+                                        <div class="progress" style="height: 40px;">
+                                            <div class="progress-bar  bg-success" style="width: 100%" role="progressbar">
+                                            <h5 style="padding-top:5px;"><strong>100 %</strong></h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-uppercase text-white text-center bg-info">Request Headers</h5>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                            <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-nowrap">User-Agent</td>
+                                                        <td class="text-wrap">PostmanRuntime/7.39.1</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept</td>
+                                                        <td class="text-wrap">*/*</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Cache-Control</td>
+                                                        <td class="text-wrap">no-cache</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Postman-Token</td>
+                                                        <td class="text-wrap">b220e91a-df31-4855-93ce-24c412e760c3</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Host</td>
+                                                        <td class="text-wrap">127.0.0.1:5000</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept-Encoding</td>
+                                                        <td class="text-wrap">gzip, deflate, br</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Connection</td>
+                                                        <td class="text-wrap">keep-alive</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Headers</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-nowrap">Server</td>
+                                                    <td class="text-wrap">Werkzeug/3.1.9 Python/3.15.2</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Date</td>
+                                                    <td class="text-wrap">Tue, 08 Dec 2026 16:17:58 GMT</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Type</td>
+                                                    <td class="text-wrap">text/html; charset&#x3D;utf-8</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Length</td>
+                                                    <td class="text-wrap">4719</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Cookie</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Set-Cookie</td>
+                                                    <td class="text-wrap">session&#x3D;eyJjc3JmX3Rva2VuIjoiYjI5MDI2ZDE3NDg2NmU0NWE3MTc4OWI1OGI3ZDEzMjFlNzQwNjZhNCJ9.axgttg.PZYZHYJ574hHjw-UB3fTa6H9In8; HttpOnly; Path&#x3D;/; SameSite&#x3D;Lax</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Connection</td>
+                                                    <td class="text-wrap">close</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
+                                        <div class="dyn-height">
+                                                <pre><code id="copyText-20717c21-5a2b-4ed1-a0b4-fe584ae133ca" class="prettyPrint">&lt;!DOCTYPE html&gt;
+        &lt;html lang&#x3D;&quot;en&quot;&gt;
+        &lt;head&gt;
+            &lt;meta charset&#x3D;&quot;UTF-8&quot;&gt;
+            &lt;meta name&#x3D;&quot;viewport&quot; content&#x3D;&quot;width&#x3D;device-width, initial-scale&#x3D;1.0&quot;&gt;
+            &lt;title&gt;Sign In | API Pulse&lt;/title&gt;
+            &lt;style&gt;
+                * { box-sizing: border-box; margin: 0; padding: 0; }
+                body {
+                    font-family: Arial, sans-serif;
+                    background: #f4f7fb;
+                    color: #172033;
+                    min-height: 100vh;
+                }
+                .navbar {
+                    height: 76px;
+                    background: white;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding: 0 8%;
+                    border-bottom: 1px solid #e7ebf2;
+                }
+                .brand { font-size: 24px; font-weight: bold; color: #173b70; }
+                .brand span { color: #3478e5; }
+                .nav-text { color: #64748b; font-size: 14px; }
+                a { color: #2866c5; text-decoration: none; font-weight: 600; }
+                .main {
+                    min-height: calc(100vh - 76px);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 35px 20px;
+                }
+                .card {
+                    width: 100%;
+                    max-width: 440px;
+                    background: white;
+                    padding: 40px;
+                    border: 1px solid #e5eaf1;
+                    border-radius: 14px;
+                    box-shadow: 0 12px 35px rgba(25,48,80,.07);
+                }
+                .heading { text-align: center; margin-bottom: 30px; }
+                h1 { font-size: 28px; color: #172b4d; margin-bottom: 10px; }
+                .subtitle { color: #718096; font-size: 14px; line-height: 1.6; }
+                .form-group { margin-bottom: 21px; }
+                label {
+                    display: block;
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: #34445c;
+                    margin-bottom: 8px;
+                }
+                input {
+                    width: 100%;
+                    height: 47px;
+                    padding: 0 13px;
+                    border: 1px solid #d8e0eb;
+                    border-radius: 7px;
+                    font-size: 14px;
+                }
+                input:focus {
+                    outline: none;
+                    border-color: #3478e5;
+                    box-shadow: 0 0 0 3px rgba(52,120,229,.1);
+                }
+                button {
+                    width: 100%;
+                    height: 48px;
+                    border: none;
+                    border-radius: 7px;
+                    background: #2866c5;
+                    color: white;
+                    font-size: 15px;
+                    font-weight: 600;
+                    cursor: pointer;
+                }
+                button:hover { background: #1d519f; }
+                .message {
+                    padding: 12px;
+                    border-radius: 7px;
+                    margin-bottom: 18px;
+                    font-size: 13px;
+                    text-align: center;
+                }
+                .error { background: #fff0f0; color: #b42318; }
+                .success { background: #e8f7ee; color: #187443; }
+                .bottom { text-align: center; margin-top: 24px; font-size: 13px; color: #718096; }
+                .footer { text-align: center; margin-top: 28px; color: #a0aaba; font-size: 11px; }
+                @media(max-width:480px) {
+                    .navbar { padding: 0 20px; }
+                    .card { padding: 30px 22px; }
+                }
+            &lt;/style&gt;
+        &lt;/head&gt;
+        &lt;body&gt;
+        
+        &lt;header class&#x3D;&quot;navbar&quot;&gt;
+            &lt;div class&#x3D;&quot;brand&quot;&gt;API &lt;span&gt;Pulse&lt;/span&gt;&lt;/div&gt;
+            &lt;div class&#x3D;&quot;nav-text&quot;&gt;
+                New to API Pulse? &lt;a href&#x3D;&quot;/register&quot;&gt;Register&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/header&gt;
+        
+        &lt;main class&#x3D;&quot;main&quot;&gt;
+            &lt;section class&#x3D;&quot;card&quot;&gt;
+        
+                
+                    
+                
+        
+                &lt;div class&#x3D;&quot;heading&quot;&gt;
+                    &lt;h1&gt;Welcome back&lt;/h1&gt;
+                    &lt;p class&#x3D;&quot;subtitle&quot;&gt;
+                        Sign in to your API Pulse account to continue
+                        testing and monitoring APIs.
+                    &lt;/p&gt;
+                &lt;/div&gt;
+        
+                &lt;form action&#x3D;&quot;/login&quot; method&#x3D;&quot;POST&quot;&gt;
+                    &lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;csrf_token&quot; value&#x3D;&quot;ImIyOTAyNmQxNzQ4NjZlNDVhNzE3ODliNThiN2QxMzIxZTc0MDY2YTQi.axgttg.GInh84n5G6_QaX_v9ddi_PZy0mA&quot;&gt;
+        
+                    &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                        &lt;label for&#x3D;&quot;email&quot;&gt;Email address&lt;/label&gt;
+                        &lt;input type&#x3D;&quot;email&quot; id&#x3D;&quot;email&quot; name&#x3D;&quot;email&quot;
+                               placeholder&#x3D;&quot;name@example.com&quot;
+                               autocomplete&#x3D;&quot;email&quot; required&gt;
+                    &lt;/div&gt;
+        
+                    &lt;div class&#x3D;&quot;form-group&quot;&gt;
+                        &lt;label for&#x3D;&quot;password&quot;&gt;Password&lt;/label&gt;
+                        &lt;input type&#x3D;&quot;password&quot; id&#x3D;&quot;password&quot; name&#x3D;&quot;password&quot;
+                               placeholder&#x3D;&quot;Enter your password&quot;
+                               autocomplete&#x3D;&quot;current-password&quot; required&gt;
+                    &lt;/div&gt;
+        
+                    &lt;button type&#x3D;&quot;submit&quot;&gt;Sign in&lt;/button&gt;
+                &lt;/form&gt;
+        
+                &lt;div class&#x3D;&quot;bottom&quot;&gt;
+                    Don&#x27;t have an account?
+                    &lt;a href&#x3D;&quot;/register&quot;&gt;Create an account&lt;/a&gt;
+                &lt;/div&gt;
+        
+                &lt;div class&#x3D;&quot;footer&quot;&gt;© 2026 API Pulse. All rights reserved.&lt;/div&gt;
+            &lt;/section&gt;
+        &lt;/main&gt;
+        
+        &lt;/body&gt;
+        &lt;/html&gt;</code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-20717c21-5a2b-4ed1-a0b4-fe584ae133ca">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="card border-info">
+                                <div class="card-body">
+                                <h5 class="card-title text-uppercase text-white text-center bg-info">Test Information</h5>
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="datatable table table-hover">
+                                        <thead><tr class="text-center"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th></tr></thead>
+                                            <tbody>
+                                                <tr >
+                                                    <td >Login page returns HTTP 200</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >CSRF token is available</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr class="bg-light">
+                                                    <td><strong>Total</strong></td>
+                                                    <td class="text-center">2</td>
+                                                    <td class="text-center">0</td>
+                                                    <td class="text-center">0</td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div class="row d-none">
+                                    <div class="col-sm-12 mb-3">
+                                        <div class="card-deck">
+                                        <div class="card border-danger" style="width: 50rem;">
+                                            <div class="card-body">
+                                                <h5 class="card-title text-uppercase text-white text-center bg-danger">Test Failure</h5>
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover">
+                                                    <thead><tr class="text-nowrap"><th>Test Name</th><th>Assertion Error</th></tr></thead>
+                                                        <tbody>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+            <div id="folder-515a3fa3-caeb-413a-b83f-e86cd839d92e" class="card-deck iteration-0">
+            <div class="row iteration-0">
+                <div class="col-sm-12 mb-3 iteration-0">
+                <div class="card iteration-0">
+                    <div class="card-header  bg-success iteration-0">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-515a3fa3-caeb-413a-b83f-e86cd839d92e" aria-expanded="false" aria-controls="collapse" id="requests-515a3fa3-caeb-413a-b83f-e86cd839d92e" class="collapsed text-white z-block">
+                    Iteration: 1 - 02 - Login <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
+                </a>
+                    </div>
+                    <div id="collapse-515a3fa3-caeb-413a-b83f-e86cd839d92e" class="collapse" aria-labelledby="requests-515a3fa3-caeb-413a-b83f-e86cd839d92e">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request Method:</strong> <span class="badge-outline-success badge badge-success"> POST</span><br>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="http://127.0.0.1:5000/login" target="_blank">http://127.0.0.1:5000/login</a><br>
+                                    </div>
+                                </div>
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 200 - OK</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 116ms</span><br>
+                                    <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 29KB</span><br>
+                                    <hr>
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
+                                    <div>
+                                        <div class="progress" style="height: 40px;">
+                                            <div class="progress-bar  bg-success" style="width: 100%" role="progressbar">
+                                            <h5 style="padding-top:5px;"><strong>100 %</strong></h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-uppercase text-white text-center bg-info">Request Headers</h5>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                            <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-nowrap">Content-Type</td>
+                                                        <td class="text-wrap">application/x-www-form-urlencoded</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">User-Agent</td>
+                                                        <td class="text-wrap">PostmanRuntime/7.39.1</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept</td>
+                                                        <td class="text-wrap">*/*</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Cache-Control</td>
+                                                        <td class="text-wrap">no-cache</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Postman-Token</td>
+                                                        <td class="text-wrap">3a5080a2-3656-483c-9823-2e28ec5427e8</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Host</td>
+                                                        <td class="text-wrap">127.0.0.1:5000</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept-Encoding</td>
+                                                        <td class="text-wrap">gzip, deflate, br</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Connection</td>
+                                                        <td class="text-wrap">keep-alive</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Content-Length</td>
+                                                        <td class="text-wrap">150</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Cookie</td>
+                                                        <td class="text-wrap">session&#x3D;eyJjc3JmX3Rva2VuIjoiYjI5MDI2ZDE3NDg2NmU0NWE3MTc4OWI1OGI3ZDEzMjFlNzQwNjZhNCJ9.axgttg.PZYZHYJ574hHjw-UB3fTa6H9In8</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                            <div class="row">
+                                <div class="col-sm-12 mb-3">
+                                    <div class="card-deck">
+                                        <div class="card border-info" style="width: 50rem;">
+                                            <div class="card-body">
+                                                <h5 class="card-title text-uppercase text-white text-center bg-info">Request Body</h5>
+                                                <div class="dyn-height">
+                                                    <pre><code id="copyReqText-1" class="prettyPrint">{&quot;email&quot;:&quot;harsh123@gmail.com&quot;,&quot;password&quot;:&quot;Harsh@123&quot;,&quot;csrf_token&quot;:&quot;ImIyOTAyNmQxNzQ4NjZlNDVhNzE3ODliNThiN2QxMzIxZTc0MDY2YTQi.axgttg.GInh84n5G6_QaX_v9ddi_PZy0mA&quot;}</code></pre>
+                                                </div>
+                                                <div class="card-footer">
+                                                    <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyReqText-1">Copy to Clipboard</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Headers</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-nowrap">Server</td>
+                                                    <td class="text-wrap">Werkzeug/3.1.9 Python/3.15.2</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Date</td>
+                                                    <td class="text-wrap">Tue, 08 Dec 2026 16:17:58 GMT</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Type</td>
+                                                    <td class="text-wrap">text/html; charset&#x3D;utf-8</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Length</td>
+                                                    <td class="text-wrap">29691</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Cookie</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Connection</td>
+                                                    <td class="text-wrap">close</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
+                                        <div class="dyn-height">
+                                                <pre><code id="copyText-fb1aae1b-8d95-4f73-b390-6992d98204d7" class="prettyPrint">&lt;!DOCTYPE html&gt;
+        &lt;html lang&#x3D;&quot;en&quot;&gt;
+        &lt;head&gt;
+            &lt;meta charset&#x3D;&quot;UTF-8&quot;&gt;
+            &lt;meta name&#x3D;&quot;viewport&quot; content&#x3D;&quot;width&#x3D;device-width, initial-scale&#x3D;1.0&quot;&gt;
+            &lt;meta name&#x3D;&quot;csrf-token&quot; content&#x3D;&quot;ImIyOTAyNmQxNzQ4NjZlNDVhNzE3ODliNThiN2QxMzIxZTc0MDY2YTQi.axgttg.GInh84n5G6_QaX_v9ddi_PZy0mA&quot;&gt;
+            &lt;title&gt;API Pulse | Dashboard&lt;/title&gt;
+        
+            &lt;style&gt;
+                * {
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                }
+        
+                body {
+                    font-family: &quot;Segoe UI&quot;, Arial, sans-serif;
+                    background: #f4f6fa;
+                    color: #263247;
+                }
+        
+                /* FIXED SIDEBAR */
+        
+                .sidebar {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    bottom: 0;
+                    width: 250px;
+                    background: #17243b;
+                    color: white;
+                    padding: 30px 20px;
+                    display: flex;
+                    flex-direction: column;
+                    overflow-y: auto;
+                    z-index: 1000;
+                }
+        
+                .logo {
+                    font-size: 27px;
+                    font-weight: 750;
+                    margin-bottom: 45px;
+                    padding-left: 8px;
+                }
+        
+                .logo span {
+                    color: #57a5ff;
+                }
+        
+                .nav-title {
+                    color: #91a1b9;
+                    font-size: 11px;
+                    letter-spacing: 1.5px;
+                    margin: 12px 10px;
+                }
+        
+                .nav-item {
+                    display: block;
+                    padding: 14px;
+                    margin-bottom: 8px;
+                    border-radius: 8px;
+                    color: #d9e2f0;
+                    text-decoration: none;
+                    font-size: 14px;
+                    transition: 0.2s;
+                }
+        
+                .nav-item.active,
+                .nav-item:hover {
+                    background: #29466d;
+                    color: white;
+                }
+        
+                .sidebar-bottom {
+                    margin-top: auto;
+                    border-top: 1px solid #394961;
+                    padding-top: 22px;
+                }
+        
+                .user-name {
+                    font-weight: 600;
+                    font-size: 14px;
+                }
+        
+                .user-email {
+                    color: #aab8ca;
+                    font-size: 12px;
+                    margin-top: 6px;
+                    overflow-wrap: anywhere;
+                }
+        
+                .logout-btn {
+                    width: 100%;
+                    margin-top: 18px;
+                    padding: 12px;
+                    border: none;
+                    border-radius: 7px;
+                    background: #d94b52;
+                    color: white;
+                    font-weight: 600;
+                    cursor: pointer;
+                }
+        
+                .logout-btn:hover {
+                    background: #bd343b;
+                }
+        
+                /* MAIN CONTENT */
+        
+                .main {
+                    margin-left: 250px;
+                    min-height: 100vh;
+                    padding: 35px 40px;
+                }
+        
+                .topbar {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 30px;
+                }
+        
+                .topbar h1 {
+                    font-size: 28px;
+                    color: #1d2b42;
+                }
+        
+                .subtitle {
+                    color: #7d899b;
+                    font-size: 14px;
+                    margin-top: 7px;
+                }
+        
+                /* FLASH MESSAGES */
+        
+                .flash {
+                    padding: 13px 16px;
+                    border-radius: 8px;
+                    margin-bottom: 20px;
+                    background: #e8f6ed;
+                    color: #197443;
+                }
+        
+                /* STATISTICS */
+        
+                .stats-grid {
+                    display: grid;
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                    gap: 20px;
+                    margin-bottom: 28px;
+                }
+        
+                .stat-card {
+                    background: white;
+                    padding: 23px;
+                    border-radius: 11px;
+                    border: 1px solid #edf0f5;
+                    box-shadow: 0 3px 12px rgba(30, 50, 80, 0.04);
+                }
+        
+                .stat-label {
+                    color: #7b8798;
+                    font-size: 13px;
+                    margin-bottom: 14px;
+                }
+        
+                .stat-value {
+                    font-size: 29px;
+                    font-weight: 700;
+                    color: #24344e;
+                }
+        
+                /* PANELS */
+        
+                .panel {
+                    background: white;
+                    border: 1px solid #edf0f5;
+                    border-radius: 11px;
+                    padding: 27px;
+                    margin-bottom: 25px;
+                    box-shadow: 0 3px 12px rgba(30, 50, 80, 0.04);
+                }
+        
+                .panel-heading {
+                    font-size: 19px;
+                    font-weight: 650;
+                    margin-bottom: 23px;
+                    color: #263750;
+                }
+        
+                /* FORM */
+        
+                .form-group {
+                    margin-bottom: 19px;
+                }
+        
+                label {
+                    display: block;
+                    font-size: 13px;
+                    font-weight: 600;
+                    margin-bottom: 9px;
+                    color: #43516a;
+                }
+        
+                input,
+                select,
+                textarea {
+                    width: 100%;
+                    padding: 13px 14px;
+                    border: 1px solid #dce2eb;
+                    border-radius: 7px;
+                    background: white;
+                    font-size: 14px;
+                    color: #29364a;
+                    outline: none;
+                }
+        
+                input:focus,
+                select:focus,
+                textarea:focus {
+                    border-color: #4387e8;
+                    box-shadow: 0 0 0 3px rgba(67, 135, 232, 0.10);
+                }
+        
+                textarea {
+                    min-height: 125px;
+                    resize: vertical;
+                    font-family: Consolas, monospace;
+                }
+        
+                .run-btn {
+                    background: #2867d8;
+                    color: white;
+                    padding: 13px 25px;
+                    border: none;
+                    border-radius: 7px;
+                    font-weight: 600;
+                    cursor: pointer;
+                }
+        
+                .run-btn:hover {
+                    background: #1c53b7;
+                }
+        
+                .run-btn:disabled {
+                    opacity: 0.6;
+                    cursor: not-allowed;
+                }
+        
+                /* RESPONSE */
+        
+                .response-box {
+                    display: none;
+                    margin-top: 25px;
+                    background: #f7f9fc;
+                    border: 1px solid #e5eaf1;
+                    border-radius: 9px;
+                    padding: 20px;
+                    overflow-wrap: anywhere;
+                }
+        
+                .response-box h3 {
+                    margin-bottom: 15px;
+                }
+        
+                .response-info {
+                    margin-bottom: 10px;
+                    font-size: 14px;
+                }
+        
+                .response-box pre {
+                    background: #edf1f7;
+                    padding: 15px;
+                    margin-top: 12px;
+                    border-radius: 7px;
+                    white-space: pre-wrap;
+                    overflow-wrap: anywhere;
+                    max-height: 350px;
+                    overflow-y: auto;
+                }
+        
+                .error-text {
+                    color: #c03939;
+                    margin-top: 10px;
+                    white-space: pre-wrap;
+                }
+        
+                /* HISTORY TABLE */
+        
+                .table-container {
+                    width: 100%;
+                    overflow-x: auto;
+                }
+        
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    min-width: 750px;
+                }
+        
+                thead {
+                    background: #f5f7fb;
+                }
+        
+                th {
+                    color: #65738a;
+                    font-size: 12px;
+                    font-weight: 650;
+                    text-align: left;
+                    padding: 15px 13px;
+                    white-space: nowrap;
+                }
+        
+                td {
+                    padding: 16px 13px;
+                    border-bottom: 1px solid #edf0f5;
+                    font-size: 13px;
+                    vertical-align: middle;
+                }
+        
+                .url-cell {
+                    max-width: 260px;
+                    overflow-wrap: anywhere;
+                }
+        
+                .method {
+                    font-weight: 700;
+                    color: #315d9e;
+                }
+        
+                .status-pass {
+                    display: inline-block;
+                    padding: 5px 10px;
+                    background: #e5f6eb;
+                    color: #16804a;
+                    border-radius: 20px;
+                    font-weight: 700;
+                    font-size: 11px;
+                }
+        
+                .status-fail {
+                    display: inline-block;
+                    padding: 5px 10px;
+                    background: #fdebec;
+                    color: #c13b43;
+                    border-radius: 20px;
+                    font-weight: 700;
+                    font-size: 11px;
+                }
+        
+                .details-link {
+                    color: #2867d8;
+                    font-weight: 600;
+                    text-decoration: none;
+                    white-space: nowrap;
+                }
+        
+                .details-link:hover {
+                    text-decoration: underline;
+                }
+        
+                .empty-message {
+                    text-align: center;
+                    padding: 35px;
+                    color: #8994a5;
+                }
+        
+                /* RESPONSIVE */
+        
+                @media (max-width: 1100px) {
+                    .stats-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                    }
+        
+                    .main {
+                        padding: 28px;
+                    }
+                }
+        
+                @media (max-width: 700px) {
+                    .sidebar {
+                        position: relative;
+                        width: 100%;
+                        height: auto;
+                        min-height: 0;
+                    }
+        
+                    .logo {
+                        margin-bottom: 20px;
+                    }
+        
+                    .sidebar-bottom {
+                        margin-top: 20px;
+                    }
+        
+                    .main {
+                        margin-left: 0;
+                        padding: 20px 14px;
+                    }
+        
+                    .stats-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                        gap: 10px;
+                    }
+        
+                    .stat-card {
+                        padding: 16px;
+                    }
+        
+                    .stat-value {
+                        font-size: 23px;
+                    }
+        
+                    .panel {
+                        padding: 18px;
+                    }
+                }
+            &lt;/style&gt;
+        &lt;/head&gt;
+        
+        &lt;body&gt;
+        
+            &lt;!-- LEFT SIDEBAR --&gt;
+        
+            &lt;aside class&#x3D;&quot;sidebar&quot;&gt;
+        
+                &lt;div class&#x3D;&quot;logo&quot;&gt;
+                    API &lt;span&gt;Pulse&lt;/span&gt;
+                &lt;/div&gt;
+        
+                &lt;p class&#x3D;&quot;nav-title&quot;&gt;MAIN MENU&lt;/p&gt;
+        
+                &lt;a href&#x3D;&quot;/home&quot; class&#x3D;&quot;nav-item active&quot;&gt;
+                    Dashboard
+                &lt;/a&gt;
+        
+                &lt;a href&#x3D;&quot;#api-tester&quot; class&#x3D;&quot;nav-item&quot;&gt;
+                    API Testing
+                &lt;/a&gt;
+        
+                &lt;a href&#x3D;&quot;#test-history&quot; class&#x3D;&quot;nav-item&quot;&gt;
+                    Test History
+                &lt;/a&gt;
+        
+                &lt;div class&#x3D;&quot;sidebar-bottom&quot;&gt;
+        
+                    &lt;div class&#x3D;&quot;user-name&quot;&gt;
+                        harshith B
+                    &lt;/div&gt;
+        
+                    &lt;div class&#x3D;&quot;user-email&quot;&gt;
+                        harsh123@gmail.com
+                    &lt;/div&gt;
+        
+                    &lt;form action&#x3D;&quot;/logout&quot; method&#x3D;&quot;POST&quot;&gt;
+        
+                        &lt;input type&#x3D;&quot;hidden&quot;
+                               name&#x3D;&quot;csrf_token&quot;
+                               value&#x3D;&quot;ImIyOTAyNmQxNzQ4NjZlNDVhNzE3ODliNThiN2QxMzIxZTc0MDY2YTQi.axgttg.GInh84n5G6_QaX_v9ddi_PZy0mA&quot;&gt;
+        
+                        &lt;button type&#x3D;&quot;submit&quot; class&#x3D;&quot;logout-btn&quot;&gt;
+                            Logout
+                        &lt;/button&gt;
+        
+                    &lt;/form&gt;
+        
+                &lt;/div&gt;
+        
+            &lt;/aside&gt;
+        
+        
+            &lt;!-- MAIN DASHBOARD --&gt;
+        
+            &lt;main class&#x3D;&quot;main&quot;&gt;
+        
+                &lt;header class&#x3D;&quot;topbar&quot;&gt;
+        
+                    &lt;div&gt;
+                        &lt;h1&gt;Dashboard&lt;/h1&gt;
+        
+                        &lt;p class&#x3D;&quot;subtitle&quot;&gt;
+                            Monitor, test and manage your API endpoints.
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+        
+                &lt;/header&gt;
+        
+        
+                &lt;!-- FLASH MESSAGES --&gt;
+        
+                
+        
+                    
+        
+                
+        
+        
+                &lt;!-- STATISTICS --&gt;
+        
+                &lt;section class&#x3D;&quot;stats-grid&quot;&gt;
+        
+                    &lt;div class&#x3D;&quot;stat-card&quot;&gt;
+                        &lt;p class&#x3D;&quot;stat-label&quot;&gt;Total API Tests&lt;/p&gt;
+                        &lt;h2 class&#x3D;&quot;stat-value&quot;&gt;10&lt;/h2&gt;
+                    &lt;/div&gt;
+        
+                    &lt;div class&#x3D;&quot;stat-card&quot;&gt;
+                        &lt;p class&#x3D;&quot;stat-label&quot;&gt;Successful Tests&lt;/p&gt;
+                        &lt;h2 class&#x3D;&quot;stat-value&quot;&gt;10&lt;/h2&gt;
+                    &lt;/div&gt;
+        
+                    &lt;div class&#x3D;&quot;stat-card&quot;&gt;
+                        &lt;p class&#x3D;&quot;stat-label&quot;&gt;Failed Tests&lt;/p&gt;
+                        &lt;h2 class&#x3D;&quot;stat-value&quot;&gt;0&lt;/h2&gt;
+                    &lt;/div&gt;
+        
+                    &lt;div class&#x3D;&quot;stat-card&quot;&gt;
+                        &lt;p class&#x3D;&quot;stat-label&quot;&gt;Average Response Time&lt;/p&gt;
+                        &lt;h2 class&#x3D;&quot;stat-value&quot;&gt;593.115s&lt;/h2&gt;
+                    &lt;/div&gt;
+        
+                &lt;/section&gt;
+        
+        
+                &lt;!-- API TESTING --&gt;
+        
+                &lt;section class&#x3D;&quot;panel&quot; id&#x3D;&quot;api-tester&quot;&gt;
+        
+                    &lt;h2 class&#x3D;&quot;panel-heading&quot;&gt;API Testing Tool&lt;/h2&gt;
+        
+                    &lt;div class&#x3D;&quot;form-group&quot;&gt;
+        
+                        &lt;label for&#x3D;&quot;method&quot;&gt;HTTP Method&lt;/label&gt;
+        
+                        &lt;select id&#x3D;&quot;method&quot;&gt;
+                            &lt;option value&#x3D;&quot;GET&quot;&gt;GET&lt;/option&gt;
+                            &lt;option value&#x3D;&quot;POST&quot;&gt;POST&lt;/option&gt;
+                        &lt;/select&gt;
+        
+                    &lt;/div&gt;
+        
+                    &lt;div class&#x3D;&quot;form-group&quot;&gt;
+        
+                        &lt;label for&#x3D;&quot;apiUrl&quot;&gt;API Endpoint URL&lt;/label&gt;
+        
+                        &lt;input
+                            type&#x3D;&quot;url&quot;
+                            id&#x3D;&quot;apiUrl&quot;
+                            placeholder&#x3D;&quot;https://jsonplaceholder.typicode.com/posts&quot;
+                        &gt;
+        
+                    &lt;/div&gt;
+        
+                    &lt;div class&#x3D;&quot;form-group&quot;
+                         id&#x3D;&quot;bodyGroup&quot;
+                         style&#x3D;&quot;display: none;&quot;&gt;
+        
+                        &lt;label for&#x3D;&quot;requestBody&quot;&gt;JSON Request Body&lt;/label&gt;
+        
+                        &lt;textarea id&#x3D;&quot;requestBody&quot;
+                            placeholder&#x3D;&#x27;{&quot;title&quot;:&quot;API Pulse Test&quot;,&quot;body&quot;:&quot;Testing POST&quot;,&quot;userId&quot;:1}&#x27;&gt;&lt;/textarea&gt;
+        
+                    &lt;/div&gt;
+        
+                    &lt;button class&#x3D;&quot;run-btn&quot;
+                            id&#x3D;&quot;runBtn&quot;
+                            type&#x3D;&quot;button&quot;
+                            onclick&#x3D;&quot;runApiTest()&quot;&gt;
+                        Run API Test
+                    &lt;/button&gt;
+        
+        
+                    &lt;!-- API RESPONSE --&gt;
+        
+                    &lt;div class&#x3D;&quot;response-box&quot; id&#x3D;&quot;responseBox&quot;&gt;
+        
+                        &lt;h3&gt;Test Response&lt;/h3&gt;
+        
+                        &lt;p class&#x3D;&quot;response-info&quot;&gt;
+                            &lt;strong&gt;Status Code:&lt;/strong&gt;
+                            &lt;span id&#x3D;&quot;statusCode&quot;&gt;-&lt;/span&gt;
+                        &lt;/p&gt;
+        
+                        &lt;p class&#x3D;&quot;response-info&quot;&gt;
+                            &lt;strong&gt;Response Time:&lt;/strong&gt;
+                            &lt;span id&#x3D;&quot;responseTime&quot;&gt;-&lt;/span&gt;
+                        &lt;/p&gt;
+        
+                        &lt;p class&#x3D;&quot;response-info&quot;&gt;
+                            &lt;strong&gt;Result:&lt;/strong&gt;
+                            &lt;span id&#x3D;&quot;testResult&quot;&gt;-&lt;/span&gt;
+                        &lt;/p&gt;
+        
+                        &lt;p class&#x3D;&quot;error-text&quot; id&#x3D;&quot;errorMessage&quot;&gt;&lt;/p&gt;
+        
+                        &lt;h4&gt;Response Body&lt;/h4&gt;
+        
+                        &lt;pre id&#x3D;&quot;responseBody&quot;&gt;&lt;/pre&gt;
+        
+                    &lt;/div&gt;
+        
+                &lt;/section&gt;
+        
+        
+                &lt;!-- RECENT TEST HISTORY --&gt;
+        
+                &lt;section class&#x3D;&quot;panel&quot; id&#x3D;&quot;test-history&quot;&gt;
+        
+                    &lt;h2 class&#x3D;&quot;panel-heading&quot;&gt;Recent Test History&lt;/h2&gt;
+        
+                    &lt;div class&#x3D;&quot;table-container&quot;&gt;
+        
+                        &lt;table&gt;
+        
+                            &lt;thead&gt;
+        
+                                &lt;tr&gt;
+                                    &lt;th&gt;API URL&lt;/th&gt;
+                                    &lt;th&gt;METHOD&lt;/th&gt;
+                                    &lt;th&gt;STATUS CODE&lt;/th&gt;
+                                    &lt;th&gt;RESPONSE TIME&lt;/th&gt;
+                                    &lt;th&gt;RESULT&lt;/th&gt;
+                                    &lt;th&gt;ACTION&lt;/th&gt;
+                                &lt;/tr&gt;
+        
+                            &lt;/thead&gt;
+        
+                            &lt;tbody&gt;
+        
+                                
+        
+                                &lt;tr&gt;
+        
+                                    &lt;td class&#x3D;&quot;url-cell&quot;&gt;
+                                        https://jsonplaceholder.typicode.com/posts
+                                    &lt;/td&gt;
+        
+                                    &lt;td class&#x3D;&quot;method&quot;&gt;
+                                        POST
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        201
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        
+                                            1024.82 sec
+                                        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        
+        
+                                            &lt;span class&#x3D;&quot;status-pass&quot;&gt;PASS&lt;/span&gt;
+        
+                                        
+        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        &lt;a class&#x3D;&quot;details-link&quot;
+                                           href&#x3D;&quot;/test/19&quot;&gt;
+                                            View Details
+                                        &lt;/a&gt;
+        
+                                    &lt;/td&gt;
+        
+                                &lt;/tr&gt;
+        
+                                
+        
+                                &lt;tr&gt;
+        
+                                    &lt;td class&#x3D;&quot;url-cell&quot;&gt;
+                                        https://jsonplaceholder.typicode.com/posts/1
+                                    &lt;/td&gt;
+        
+                                    &lt;td class&#x3D;&quot;method&quot;&gt;
+                                        GET
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        200
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        
+                                            313.86 sec
+                                        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        
+        
+                                            &lt;span class&#x3D;&quot;status-pass&quot;&gt;PASS&lt;/span&gt;
+        
+                                        
+        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        &lt;a class&#x3D;&quot;details-link&quot;
+                                           href&#x3D;&quot;/test/18&quot;&gt;
+                                            View Details
+                                        &lt;/a&gt;
+        
+                                    &lt;/td&gt;
+        
+                                &lt;/tr&gt;
+        
+                                
+        
+                                &lt;tr&gt;
+        
+                                    &lt;td class&#x3D;&quot;url-cell&quot;&gt;
+                                        https://jsonplaceholder.typicode.com/posts
+                                    &lt;/td&gt;
+        
+                                    &lt;td class&#x3D;&quot;method&quot;&gt;
+                                        POST
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        201
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        
+                                            526.54 sec
+                                        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        
+        
+                                            &lt;span class&#x3D;&quot;status-pass&quot;&gt;PASS&lt;/span&gt;
+        
+                                        
+        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        &lt;a class&#x3D;&quot;details-link&quot;
+                                           href&#x3D;&quot;/test/17&quot;&gt;
+                                            View Details
+                                        &lt;/a&gt;
+        
+                                    &lt;/td&gt;
+        
+                                &lt;/tr&gt;
+        
+                                
+        
+                                &lt;tr&gt;
+        
+                                    &lt;td class&#x3D;&quot;url-cell&quot;&gt;
+                                        https://jsonplaceholder.typicode.com/posts/1
+                                    &lt;/td&gt;
+        
+                                    &lt;td class&#x3D;&quot;method&quot;&gt;
+                                        GET
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        200
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        
+                                            321.47 sec
+                                        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        
+        
+                                            &lt;span class&#x3D;&quot;status-pass&quot;&gt;PASS&lt;/span&gt;
+        
+                                        
+        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        &lt;a class&#x3D;&quot;details-link&quot;
+                                           href&#x3D;&quot;/test/16&quot;&gt;
+                                            View Details
+                                        &lt;/a&gt;
+        
+                                    &lt;/td&gt;
+        
+                                &lt;/tr&gt;
+        
+                                
+        
+                                &lt;tr&gt;
+        
+                                    &lt;td class&#x3D;&quot;url-cell&quot;&gt;
+                                        https://jsonplaceholder.typicode.com/posts
+                                    &lt;/td&gt;
+        
+                                    &lt;td class&#x3D;&quot;method&quot;&gt;
+                                        POST
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        201
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        
+                                            675.16 sec
+                                        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        
+        
+                                            &lt;span class&#x3D;&quot;status-pass&quot;&gt;PASS&lt;/span&gt;
+        
+                                        
+        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        &lt;a class&#x3D;&quot;details-link&quot;
+                                           href&#x3D;&quot;/test/15&quot;&gt;
+                                            View Details
+                                        &lt;/a&gt;
+        
+                                    &lt;/td&gt;
+        
+                                &lt;/tr&gt;
+        
+                                
+        
+                                &lt;tr&gt;
+        
+                                    &lt;td class&#x3D;&quot;url-cell&quot;&gt;
+                                        https://jsonplaceholder.typicode.com/posts/1
+                                    &lt;/td&gt;
+        
+                                    &lt;td class&#x3D;&quot;method&quot;&gt;
+                                        GET
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        200
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        
+                                            328.61 sec
+                                        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        
+        
+                                            &lt;span class&#x3D;&quot;status-pass&quot;&gt;PASS&lt;/span&gt;
+        
+                                        
+        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        &lt;a class&#x3D;&quot;details-link&quot;
+                                           href&#x3D;&quot;/test/14&quot;&gt;
+                                            View Details
+                                        &lt;/a&gt;
+        
+                                    &lt;/td&gt;
+        
+                                &lt;/tr&gt;
+        
+                                
+        
+                                &lt;tr&gt;
+        
+                                    &lt;td class&#x3D;&quot;url-cell&quot;&gt;
+                                        https://jsonplaceholder.typicode.com/posts
+                                    &lt;/td&gt;
+        
+                                    &lt;td class&#x3D;&quot;method&quot;&gt;
+                                        POST
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        201
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        
+                                            1037.9 sec
+                                        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        
+        
+                                            &lt;span class&#x3D;&quot;status-pass&quot;&gt;PASS&lt;/span&gt;
+        
+                                        
+        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        &lt;a class&#x3D;&quot;details-link&quot;
+                                           href&#x3D;&quot;/test/13&quot;&gt;
+                                            View Details
+                                        &lt;/a&gt;
+        
+                                    &lt;/td&gt;
+        
+                                &lt;/tr&gt;
+        
+                                
+        
+                                &lt;tr&gt;
+        
+                                    &lt;td class&#x3D;&quot;url-cell&quot;&gt;
+                                        https://jsonplaceholder.typicode.com/posts/1
+                                    &lt;/td&gt;
+        
+                                    &lt;td class&#x3D;&quot;method&quot;&gt;
+                                        GET
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        200
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        
+                                            269.72 sec
+                                        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        
+        
+                                            &lt;span class&#x3D;&quot;status-pass&quot;&gt;PASS&lt;/span&gt;
+        
+                                        
+        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        &lt;a class&#x3D;&quot;details-link&quot;
+                                           href&#x3D;&quot;/test/12&quot;&gt;
+                                            View Details
+                                        &lt;/a&gt;
+        
+                                    &lt;/td&gt;
+        
+                                &lt;/tr&gt;
+        
+                                
+        
+                                &lt;tr&gt;
+        
+                                    &lt;td class&#x3D;&quot;url-cell&quot;&gt;
+                                        https://jsonplaceholder.typicode.com/posts
+                                    &lt;/td&gt;
+        
+                                    &lt;td class&#x3D;&quot;method&quot;&gt;
+                                        POST
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        201
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        
+                                            1022.73 sec
+                                        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        
+        
+                                            &lt;span class&#x3D;&quot;status-pass&quot;&gt;PASS&lt;/span&gt;
+        
+                                        
+        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        &lt;a class&#x3D;&quot;details-link&quot;
+                                           href&#x3D;&quot;/test/11&quot;&gt;
+                                            View Details
+                                        &lt;/a&gt;
+        
+                                    &lt;/td&gt;
+        
+                                &lt;/tr&gt;
+        
+                                
+        
+                                &lt;tr&gt;
+        
+                                    &lt;td class&#x3D;&quot;url-cell&quot;&gt;
+                                        https://jsonplaceholder.typicode.com/posts/1
+                                    &lt;/td&gt;
+        
+                                    &lt;td class&#x3D;&quot;method&quot;&gt;
+                                        GET
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        200
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+                                        
+                                            410.34 sec
+                                        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        
+        
+                                            &lt;span class&#x3D;&quot;status-pass&quot;&gt;PASS&lt;/span&gt;
+        
+                                        
+        
+                                    &lt;/td&gt;
+        
+                                    &lt;td&gt;
+        
+                                        &lt;a class&#x3D;&quot;details-link&quot;
+                                           href&#x3D;&quot;/test/10&quot;&gt;
+                                            View Details
+                                        &lt;/a&gt;
+        
+                                    &lt;/td&gt;
+        
+                                &lt;/tr&gt;
+        
+                                
+        
+                            &lt;/tbody&gt;
+        
+                        &lt;/table&gt;
+        
+                    &lt;/div&gt;
+        
+                &lt;/section&gt;
+        
+            &lt;/main&gt;
+        
+        
+            &lt;!-- JAVASCRIPT --&gt;
+        
+            &lt;script&gt;
+        
+                const methodSelect &#x3D; document.getElementById(&quot;method&quot;);
+                const bodyGroup &#x3D; document.getElementById(&quot;bodyGroup&quot;);
+        
+                methodSelect.addEventListener(&quot;change&quot;, function () {
+        
+                    bodyGroup.style.display &#x3D;
+                        this.value &#x3D;&#x3D;&#x3D; &quot;POST&quot; ? &quot;block&quot; : &quot;none&quot;;
+        
+                });
+        
+        
+                async function runApiTest() {
+        
+                    const method &#x3D; methodSelect.value;
+        
+                    const url &#x3D; document.getElementById(&quot;apiUrl&quot;).value.trim();
+        
+                    const requestBody &#x3D;
+                        document.getElementById(&quot;requestBody&quot;).value.trim();
+        
+                    const runBtn &#x3D; document.getElementById(&quot;runBtn&quot;);
+        
+                    const responseBox &#x3D;
+                        document.getElementById(&quot;responseBox&quot;);
+        
+                    const csrfToken &#x3D; document.querySelector(
+                        &#x27;meta[name&#x3D;&quot;csrf-token&quot;]&#x27;
+                    ).getAttribute(&quot;content&quot;);
+        
+        
+                    if (!url) {
+                        alert(&quot;Please enter an API URL.&quot;);
+                        return;
+                    }
+        
+        
+                    const payload &#x3D; {
+                        method: method,
+                        url: url
+                    };
+        
+        
+                    if (method &#x3D;&#x3D;&#x3D; &quot;POST&quot; &amp;&amp; requestBody) {
+        
+                        try {
+        
+                            payload.body &#x3D; JSON.parse(requestBody);
+        
+                        } catch (error) {
+        
+                            alert(&quot;Please enter valid JSON.&quot;);
+                            return;
+        
+                        }
+        
+                    }
+        
+        
+                    runBtn.disabled &#x3D; true;
+                    runBtn.textContent &#x3D; &quot;Testing...&quot;;
+        
+                    responseBox.style.display &#x3D; &quot;block&quot;;
+        
+                    document.getElementById(&quot;statusCode&quot;).textContent &#x3D;
+                        &quot;Testing...&quot;;
+        
+                    document.getElementById(&quot;responseTime&quot;).textContent &#x3D;
+                        &quot;Testing...&quot;;
+        
+                    document.getElementById(&quot;testResult&quot;).textContent &#x3D;
+                        &quot;Testing...&quot;;
+        
+                    document.getElementById(&quot;responseBody&quot;).textContent &#x3D; &quot;&quot;;
+        
+                    document.getElementById(&quot;errorMessage&quot;).textContent &#x3D; &quot;&quot;;
+        
+        
+                    try {
+        
+                        const response &#x3D; await fetch(&quot;/api/run&quot;, {
+        
+                            method: &quot;POST&quot;,
+        
+                            headers: {
+                                &quot;Content-Type&quot;: &quot;application/json&quot;,
+                                &quot;X-CSRFToken&quot;: csrfToken
+                            },
+        
+                            body: JSON.stringify(payload)
+        
+                        });
+        
+        
+                        const data &#x3D; await response.json();
+        
+        
+                        if (!response.ok) {
+        
+                            document.getElementById(&quot;testResult&quot;).textContent &#x3D;
+                                &quot;ERROR&quot;;
+        
+                            document.getElementById(&quot;errorMessage&quot;).textContent &#x3D;
+                                data.error || &quot;API testing failed.&quot;;
+        
+                            return;
+        
+                        }
+        
+        
+                        document.getElementById(&quot;statusCode&quot;).textContent &#x3D;
+                            data.status_code ?? &quot;N/A&quot;;
+        
+                        document.getElementById(&quot;responseTime&quot;).textContent &#x3D;
+                            data.response_time + &quot; seconds&quot;;
+        
+                        document.getElementById(&quot;testResult&quot;).textContent &#x3D;
+                            data.result;
+        
+                        document.getElementById(&quot;testResult&quot;).style.color &#x3D;
+                            data.result &#x3D;&#x3D;&#x3D; &quot;PASS&quot; ? &quot;#16804a&quot; : &quot;#c13b43&quot;;
+        
+                        document.getElementById(&quot;errorMessage&quot;).textContent &#x3D;
+                            data.error_message || &quot;&quot;;
+        
+                        document.getElementById(&quot;responseBody&quot;).textContent &#x3D;
+                            data.response_body || &quot;No response body available.&quot;;
+        
+        
+                        // Refresh the dashboard after the test is saved.
+        
+                        setTimeout(function () {
+                            window.location.reload();
+                        }, 1200);
+        
+        
+                    } catch (error) {
+        
+                        document.getElementById(&quot;testResult&quot;).textContent &#x3D;
+                            &quot;ERROR&quot;;
+        
+                        document.getElementById(&quot;errorMessage&quot;).textContent &#x3D;
+                            &quot;Unable to communicate with API Pulse server.&quot;;
+        
+                    } finally {
+        
+                        runBtn.disabled &#x3D; false;
+                        runBtn.textContent &#x3D; &quot;Run API Test&quot;;
+        
+                    }
+        
+                }
+        
+            &lt;/script&gt;
+        
+        &lt;/body&gt;
+        &lt;/html&gt;</code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-fb1aae1b-8d95-4f73-b390-6992d98204d7">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="card border-info">
+                                <div class="card-body">
+                                <h5 class="card-title text-uppercase text-white text-center bg-info">Test Information</h5>
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="datatable table table-hover">
+                                        <thead><tr class="text-center"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th></tr></thead>
+                                            <tbody>
+                                                <tr >
+                                                    <td >Login request returns HTTP 200</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >Login succeeds without invalid credentials</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr class="bg-light">
+                                                    <td><strong>Total</strong></td>
+                                                    <td class="text-center">2</td>
+                                                    <td class="text-center">0</td>
+                                                    <td class="text-center">0</td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div class="row d-none">
+                                    <div class="col-sm-12 mb-3">
+                                        <div class="card-deck">
+                                        <div class="card border-danger" style="width: 50rem;">
+                                            <div class="card-body">
+                                                <h5 class="card-title text-uppercase text-white text-center bg-danger">Test Failure</h5>
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover">
+                                                    <thead><tr class="text-nowrap"><th>Test Name</th><th>Assertion Error</th></tr></thead>
+                                                        <tbody>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+            <div id="folder-f29ebf52-9850-48de-9861-8f1954d78960" class="card-deck iteration-0">
+            <div class="row iteration-0">
+                <div class="col-sm-12 mb-3 iteration-0">
+                <div class="card iteration-0">
+                    <div class="card-header  bg-success iteration-0">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-f29ebf52-9850-48de-9861-8f1954d78960" aria-expanded="false" aria-controls="collapse" id="requests-f29ebf52-9850-48de-9861-8f1954d78960" class="collapsed text-white z-block">
+                    Iteration: 1 - 03 - GET API Test <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
+                </a>
+                    </div>
+                    <div id="collapse-f29ebf52-9850-48de-9861-8f1954d78960" class="collapse" aria-labelledby="requests-f29ebf52-9850-48de-9861-8f1954d78960">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request Method:</strong> <span class="badge-outline-success badge badge-success"> POST</span><br>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="http://127.0.0.1:5000/api/run" target="_blank">http://127.0.0.1:5000/api/run</a><br>
+                                    </div>
+                                </div>
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 200 - OK</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 372ms</span><br>
+                                    <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 494B</span><br>
+                                    <hr>
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
+                                    <div>
+                                        <div class="progress" style="height: 40px;">
+                                            <div class="progress-bar  bg-success" style="width: 100%" role="progressbar">
+                                            <h5 style="padding-top:5px;"><strong>100 %</strong></h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-uppercase text-white text-center bg-info">Request Headers</h5>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                            <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-nowrap">Content-Type</td>
+                                                        <td class="text-wrap">application/json</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">X-CSRFToken</td>
+                                                        <td class="text-wrap">ImIyOTAyNmQxNzQ4NjZlNDVhNzE3ODliNThiN2QxMzIxZTc0MDY2YTQi.axgttg.GInh84n5G6_QaX_v9ddi_PZy0mA</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">User-Agent</td>
+                                                        <td class="text-wrap">PostmanRuntime/7.39.1</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept</td>
+                                                        <td class="text-wrap">*/*</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Cache-Control</td>
+                                                        <td class="text-wrap">no-cache</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Postman-Token</td>
+                                                        <td class="text-wrap">eb3864aa-9cab-41b4-9521-f95e893040df</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Host</td>
+                                                        <td class="text-wrap">127.0.0.1:5000</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept-Encoding</td>
+                                                        <td class="text-wrap">gzip, deflate, br</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Connection</td>
+                                                        <td class="text-wrap">keep-alive</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Content-Length</td>
+                                                        <td class="text-wrap">78</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Cookie</td>
+                                                        <td class="text-wrap">session&#x3D;.eJwlzrttxDAMANBdWLsgJf50yxiSSCJBgASw76ogu1-RN8H7hbOuvD_g8bxeecD5GfAAHqK5I5NHs41VGeJhoYMFY_bI7UGCNmtJixVBVMtHU3OZhKbeK0fIFMsI3EZRGSruPJaYI_c1i2yvzpracfhKwV0RatjhgPN15_W_EThg31edz5-v_IYHrDawaZCxqybLNDIfS3xZUG-Uxqg6Gf7eirg_Ug.axgttg.6UDVQ4FKrnutqf7zw26fCe5m6c0</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Body</h5>
+                                        <div class="dyn-height">
+                                            <pre><code id="copyReqText-2" class="prettyPrint">{
+          &quot;url&quot;: &quot;https://jsonplaceholder.typicode.com/posts/1&quot;,
+          &quot;method&quot;: &quot;GET&quot;
+        }</code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyReqText-2">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Headers</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-nowrap">Server</td>
+                                                    <td class="text-wrap">Werkzeug/3.1.9 Python/3.15.2</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Date</td>
+                                                    <td class="text-wrap">Tue, 08 Dec 2026 16:17:59 GMT</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Type</td>
+                                                    <td class="text-wrap">application/json</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Length</td>
+                                                    <td class="text-wrap">494</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Cookie</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Connection</td>
+                                                    <td class="text-wrap">close</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
+                                        <div class="dyn-height">
+                                                <pre><code id="copyText-c4ebe484-3888-482f-9620-a4560372be04" class="prettyPrint">{&quot;error_message&quot;:null,&quot;method&quot;:&quot;GET&quot;,&quot;response_body&quot;:&quot;{\n  \&quot;userId\&quot;: 1,\n  \&quot;id\&quot;: 1,\n  \&quot;title\&quot;: \&quot;sunt aut facere repellat provident occaecati excepturi optio reprehenderit\&quot;,\n  \&quot;body\&quot;: \&quot;quia et suscipit\\nsuscipit recusandae consequuntur expedita et cum\\nreprehenderit molestiae ut ut quas totam\\nnostrum rerum est autem sunt rem eveniet architecto\&quot;\n}&quot;,&quot;response_time&quot;:296.89,&quot;result&quot;:&quot;PASS&quot;,&quot;status_code&quot;:200,&quot;success&quot;:true,&quot;url&quot;:&quot;https://jsonplaceholder.typicode.com/posts/1&quot;}
+        </code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-c4ebe484-3888-482f-9620-a4560372be04">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="card border-info">
+                                <div class="card-body">
+                                <h5 class="card-title text-uppercase text-white text-center bg-info">Test Information</h5>
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="datatable table table-hover">
+                                        <thead><tr class="text-center"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th></tr></thead>
+                                            <tbody>
+                                                <tr >
+                                                    <td >GET API request returns HTTP 200</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >GET API execution is successful</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >GET API result is PASS</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >GET API response status is 200</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >GET API response time is valid</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr class="bg-light">
+                                                    <td><strong>Total</strong></td>
+                                                    <td class="text-center">5</td>
+                                                    <td class="text-center">0</td>
+                                                    <td class="text-center">0</td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div class="row d-none">
+                                    <div class="col-sm-12 mb-3">
+                                        <div class="card-deck">
+                                        <div class="card border-danger" style="width: 50rem;">
+                                            <div class="card-body">
+                                                <h5 class="card-title text-uppercase text-white text-center bg-danger">Test Failure</h5>
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover">
+                                                    <thead><tr class="text-nowrap"><th>Test Name</th><th>Assertion Error</th></tr></thead>
+                                                        <tbody>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+            <div id="folder-80c674c8-0622-45e3-aa39-e609d32b168d" class="card-deck iteration-0">
+            <div class="row iteration-0">
+                <div class="col-sm-12 mb-3 iteration-0">
+                <div class="card iteration-0">
+                    <div class="card-header  bg-success iteration-0">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-80c674c8-0622-45e3-aa39-e609d32b168d" aria-expanded="false" aria-controls="collapse" id="requests-80c674c8-0622-45e3-aa39-e609d32b168d" class="collapsed text-white z-block">
+                    Iteration: 1 - 04 - POST API Test <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
+                </a>
+                    </div>
+                    <div id="collapse-80c674c8-0622-45e3-aa39-e609d32b168d" class="collapse" aria-labelledby="requests-80c674c8-0622-45e3-aa39-e609d32b168d">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request Method:</strong> <span class="badge-outline-success badge badge-success"> POST</span><br>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="http://127.0.0.1:5000/api/run" target="_blank">http://127.0.0.1:5000/api/run</a><br>
+                                    </div>
+                                </div>
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 200 - OK</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 599ms</span><br>
+                                    <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 313B</span><br>
+                                    <hr>
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
+                                    <div>
+                                        <div class="progress" style="height: 40px;">
+                                            <div class="progress-bar  bg-success" style="width: 100%" role="progressbar">
+                                            <h5 style="padding-top:5px;"><strong>100 %</strong></h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-uppercase text-white text-center bg-info">Request Headers</h5>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                            <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-nowrap">Content-Type</td>
+                                                        <td class="text-wrap">application/json</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">X-CSRFToken</td>
+                                                        <td class="text-wrap">ImIyOTAyNmQxNzQ4NjZlNDVhNzE3ODliNThiN2QxMzIxZTc0MDY2YTQi.axgttg.GInh84n5G6_QaX_v9ddi_PZy0mA</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">User-Agent</td>
+                                                        <td class="text-wrap">PostmanRuntime/7.39.1</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept</td>
+                                                        <td class="text-wrap">*/*</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Cache-Control</td>
+                                                        <td class="text-wrap">no-cache</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Postman-Token</td>
+                                                        <td class="text-wrap">898fef9b-d531-4f85-a054-366e3c2d42f1</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Host</td>
+                                                        <td class="text-wrap">127.0.0.1:5000</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept-Encoding</td>
+                                                        <td class="text-wrap">gzip, deflate, br</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Connection</td>
+                                                        <td class="text-wrap">keep-alive</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Content-Length</td>
+                                                        <td class="text-wrap">199</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Cookie</td>
+                                                        <td class="text-wrap">session&#x3D;.eJwlzrttxDAMANBdWLsgJf50yxiSSCJBgASw76ogu1-RN8H7hbOuvD_g8bxeecD5GfAAHqK5I5NHs41VGeJhoYMFY_bI7UGCNmtJixVBVMtHU3OZhKbeK0fIFMsI3EZRGSruPJaYI_c1i2yvzpracfhKwV0RatjhgPN15_W_EThg31edz5-v_IYHrDawaZCxqybLNDIfS3xZUG-Uxqg6Gf7eirg_Ug.axgttg.6UDVQ4FKrnutqf7zw26fCe5m6c0</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Body</h5>
+                                        <div class="dyn-height">
+                                            <pre><code id="copyReqText-3" class="prettyPrint">{
+          &quot;url&quot;: &quot;https://jsonplaceholder.typicode.com/posts&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;body&quot;: {
+            &quot;title&quot;: &quot;API Pulse Automated Test&quot;,
+            &quot;body&quot;: &quot;Testing using Postman and Newman&quot;,
+            &quot;userId&quot;: 1
+          }
+        }</code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyReqText-3">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Headers</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-nowrap">Server</td>
+                                                    <td class="text-wrap">Werkzeug/3.1.9 Python/3.15.2</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Date</td>
+                                                    <td class="text-wrap">Tue, 08 Dec 2026 16:17:59 GMT</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Type</td>
+                                                    <td class="text-wrap">application/json</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Length</td>
+                                                    <td class="text-wrap">313</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Cookie</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Connection</td>
+                                                    <td class="text-wrap">close</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
+                                        <div class="dyn-height">
+                                                <pre><code id="copyText-1b4c4fec-93b8-4f4f-952d-3a20da05fe64" class="prettyPrint">{&quot;error_message&quot;:null,&quot;method&quot;:&quot;POST&quot;,&quot;response_body&quot;:&quot;{\n  \&quot;title\&quot;: \&quot;API Pulse Automated Test\&quot;,\n  \&quot;body\&quot;: \&quot;Testing using Postman and Newman\&quot;,\n  \&quot;userId\&quot;: 1,\n  \&quot;id\&quot;: 101\n}&quot;,&quot;response_time&quot;:570.87,&quot;result&quot;:&quot;PASS&quot;,&quot;status_code&quot;:201,&quot;success&quot;:true,&quot;url&quot;:&quot;https://jsonplaceholder.typicode.com/posts&quot;}
+        </code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-1b4c4fec-93b8-4f4f-952d-3a20da05fe64">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="card border-info">
+                                <div class="card-body">
+                                <h5 class="card-title text-uppercase text-white text-center bg-info">Test Information</h5>
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="datatable table table-hover">
+                                        <thead><tr class="text-center"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th></tr></thead>
+                                            <tbody>
+                                                <tr >
+                                                    <td >POST API request returns HTTP 200</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >POST API execution is successful</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >POST API result is PASS</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >POST API response status is 201</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >POST API response time is valid</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr class="bg-light">
+                                                    <td><strong>Total</strong></td>
+                                                    <td class="text-center">5</td>
+                                                    <td class="text-center">0</td>
+                                                    <td class="text-center">0</td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div class="row d-none">
+                                    <div class="col-sm-12 mb-3">
+                                        <div class="card-deck">
+                                        <div class="card border-danger" style="width: 50rem;">
+                                            <div class="card-body">
+                                                <h5 class="card-title text-uppercase text-white text-center bg-danger">Test Failure</h5>
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover">
+                                                    <thead><tr class="text-nowrap"><th>Test Name</th><th>Assertion Error</th></tr></thead>
+                                                        <tbody>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.2.1/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/v/bs4/dt-1.10.18/datatables.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.0/clipboard.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/remarkable/1.7.1/remarkable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.1.2/highlight.min.js"></script>
+<script>hljs.initHighlightingOnLoad();</script>
+
+<!-- Set slider initial position depending on the localstorage state -->
+
+<script>
+(function () {
+  var sliderChecked = true;
+  if (localStorage.getItem('theme') === 'theme-light') {
+    setTheme('theme-light');
+    sliderChecked = false;
+  } else {
+    setTheme('theme-dark');
+    sliderChecked = true;
+  }
+  $(document).ready( function () {
+    document.getElementById('slider').checked = sliderChecked;
+  });
+})();
+</script>
+
+<!-- Data Table Configuration -->
+
+<script>
+$(document).ready( function () {
+    $('.datatable').DataTable({
+        "retrieve": true,
+        "paging": false,
+        "info": false,
+        "fixedColumns":   {
+            "heightMatch": 'none'
+        }
+    });
+});
+</script>
+
+<!-- Tooltip Configuration -->
+
+<script>
+$(document).ready(function() {
+    $('[data-toggle="tooltip"]').tooltip({
+        trigger : 'hover'
+    })
+})
+</script>
+
+<!-- Show/Hide The Folders -->
+
+<script>
+$('#openAll').on('click', function(e) {
+let clickCount = $(this).data("clickCount") || 1
+switch (clickCount){
+    case 1:
+            $('#folder-45e34c00-32bc-4f73-b2d0-9b41a9459d7d-iteration-0').removeClass('collapsed')
+            $('#folder-collapse-45e34c00-32bc-4f73-b2d0-9b41a9459d7d-iteration-0').addClass('show')
+        $('#openAll').html("Collapse Folders");
+        break;
+    case 2:
+            $('#folder-45e34c00-32bc-4f73-b2d0-9b41a9459d7d-iteration-0').addClass('collapsed')
+            $('#folder-collapse-45e34c00-32bc-4f73-b2d0-9b41a9459d7d-iteration-0').removeClass('show')
+        $('#openAll').html("Expand Folders");
+        break;
+}
+clickCount = clickCount > 1 ? 1 : ++clickCount;
+$(this).data("clickCount", clickCount)
+})
+</script>
+
+<!-- Show/Hide The Requests -->
+
+<script>
+$('#openAllRequests').on('click', function(e) {
+let clickCount = $(this).data("clickCount") || 1
+switch (clickCount){
+    case 1:
+            $('#requests-6af7ede7-6588-4735-99ed-6f33c2d43f6a').removeClass('collapsed')
+            $('#collapse-6af7ede7-6588-4735-99ed-6f33c2d43f6a').removeClass('collapsed')
+            $('#requests-6af7ede7-6588-4735-99ed-6f33c2d43f6a').addClass('show')
+            $('#collapse-6af7ede7-6588-4735-99ed-6f33c2d43f6a').addClass('show')
+            $('#requests-515a3fa3-caeb-413a-b83f-e86cd839d92e').removeClass('collapsed')
+            $('#collapse-515a3fa3-caeb-413a-b83f-e86cd839d92e').removeClass('collapsed')
+            $('#requests-515a3fa3-caeb-413a-b83f-e86cd839d92e').addClass('show')
+            $('#collapse-515a3fa3-caeb-413a-b83f-e86cd839d92e').addClass('show')
+            $('#requests-f29ebf52-9850-48de-9861-8f1954d78960').removeClass('collapsed')
+            $('#collapse-f29ebf52-9850-48de-9861-8f1954d78960').removeClass('collapsed')
+            $('#requests-f29ebf52-9850-48de-9861-8f1954d78960').addClass('show')
+            $('#collapse-f29ebf52-9850-48de-9861-8f1954d78960').addClass('show')
+            $('#requests-80c674c8-0622-45e3-aa39-e609d32b168d').removeClass('collapsed')
+            $('#collapse-80c674c8-0622-45e3-aa39-e609d32b168d').removeClass('collapsed')
+            $('#requests-80c674c8-0622-45e3-aa39-e609d32b168d').addClass('show')
+            $('#collapse-80c674c8-0622-45e3-aa39-e609d32b168d').addClass('show')
+        $('#openAllRequests').html("Collapse Requests");
+        break;
+    case 2:
+            $('#requests-6af7ede7-6588-4735-99ed-6f33c2d43f6a').addClass('collapsed')
+            $('#collapse-6af7ede7-6588-4735-99ed-6f33c2d43f6a').addClass('collapsed')
+            $('#requests-6af7ede7-6588-4735-99ed-6f33c2d43f6a').removeClass('show')
+            $('#collapse-6af7ede7-6588-4735-99ed-6f33c2d43f6a').removeClass('show')
+            $('#requests-515a3fa3-caeb-413a-b83f-e86cd839d92e').addClass('collapsed')
+            $('#collapse-515a3fa3-caeb-413a-b83f-e86cd839d92e').addClass('collapsed')
+            $('#requests-515a3fa3-caeb-413a-b83f-e86cd839d92e').removeClass('show')
+            $('#collapse-515a3fa3-caeb-413a-b83f-e86cd839d92e').removeClass('show')
+            $('#requests-f29ebf52-9850-48de-9861-8f1954d78960').addClass('collapsed')
+            $('#collapse-f29ebf52-9850-48de-9861-8f1954d78960').addClass('collapsed')
+            $('#requests-f29ebf52-9850-48de-9861-8f1954d78960').removeClass('show')
+            $('#collapse-f29ebf52-9850-48de-9861-8f1954d78960').removeClass('show')
+            $('#requests-80c674c8-0622-45e3-aa39-e609d32b168d').addClass('collapsed')
+            $('#collapse-80c674c8-0622-45e3-aa39-e609d32b168d').addClass('collapsed')
+            $('#requests-80c674c8-0622-45e3-aa39-e609d32b168d').removeClass('show')
+            $('#collapse-80c674c8-0622-45e3-aa39-e609d32b168d').removeClass('show')
+        $('#openAllRequests').html("Expand Requests");
+        break;
+}
+clickCount = clickCount > 1 ? 1 : ++clickCount;
+$(this).data("clickCount", clickCount)
+})
+</script>
+
+<!-- Show/Hide The Skipped Tests -->
+
+<script>
+$('#openAllSkipped').on('click', function(e) {
+let clickCount = $(this).data("clickCount") || 1
+switch (clickCount){
+    case 1:
+            $('#skipped-6af7ede7-6588-4735-99ed-6f33c2d43f6a').removeClass('collapsed')
+            $('#skipped-collapse-6af7ede7-6588-4735-99ed-6f33c2d43f6a').removeClass('collapsed')
+            $('#skipped-6af7ede7-6588-4735-99ed-6f33c2d43f6a').addClass('show')
+            $('#skipped-collapse-6af7ede7-6588-4735-99ed-6f33c2d43f6a').addClass('show')
+            $('#skipped-515a3fa3-caeb-413a-b83f-e86cd839d92e').removeClass('collapsed')
+            $('#skipped-collapse-515a3fa3-caeb-413a-b83f-e86cd839d92e').removeClass('collapsed')
+            $('#skipped-515a3fa3-caeb-413a-b83f-e86cd839d92e').addClass('show')
+            $('#skipped-collapse-515a3fa3-caeb-413a-b83f-e86cd839d92e').addClass('show')
+            $('#skipped-f29ebf52-9850-48de-9861-8f1954d78960').removeClass('collapsed')
+            $('#skipped-collapse-f29ebf52-9850-48de-9861-8f1954d78960').removeClass('collapsed')
+            $('#skipped-f29ebf52-9850-48de-9861-8f1954d78960').addClass('show')
+            $('#skipped-collapse-f29ebf52-9850-48de-9861-8f1954d78960').addClass('show')
+            $('#skipped-80c674c8-0622-45e3-aa39-e609d32b168d').removeClass('collapsed')
+            $('#skipped-collapse-80c674c8-0622-45e3-aa39-e609d32b168d').removeClass('collapsed')
+            $('#skipped-80c674c8-0622-45e3-aa39-e609d32b168d').addClass('show')
+            $('#skipped-collapse-80c674c8-0622-45e3-aa39-e609d32b168d').addClass('show')
+        $('#openAllSkipped').html("Collapse All Skipped Tests");
+        break;
+    case 2:
+            $('#skipped-6af7ede7-6588-4735-99ed-6f33c2d43f6a').addClass('collapsed')
+            $('#skipped-collapse-6af7ede7-6588-4735-99ed-6f33c2d43f6a').addClass('collapsed')
+            $('#skipped-6af7ede7-6588-4735-99ed-6f33c2d43f6a').removeClass('show')
+            $('#skipped-collapse-6af7ede7-6588-4735-99ed-6f33c2d43f6a').removeClass('show')
+            $('#skipped-515a3fa3-caeb-413a-b83f-e86cd839d92e').addClass('collapsed')
+            $('#skipped-collapse-515a3fa3-caeb-413a-b83f-e86cd839d92e').addClass('collapsed')
+            $('#skipped-515a3fa3-caeb-413a-b83f-e86cd839d92e').removeClass('show')
+            $('#skipped-collapse-515a3fa3-caeb-413a-b83f-e86cd839d92e').removeClass('show')
+            $('#skipped-f29ebf52-9850-48de-9861-8f1954d78960').addClass('collapsed')
+            $('#skipped-collapse-f29ebf52-9850-48de-9861-8f1954d78960').addClass('collapsed')
+            $('#skipped-f29ebf52-9850-48de-9861-8f1954d78960').removeClass('show')
+            $('#skipped-collapse-f29ebf52-9850-48de-9861-8f1954d78960').removeClass('show')
+            $('#skipped-80c674c8-0622-45e3-aa39-e609d32b168d').addClass('collapsed')
+            $('#skipped-collapse-80c674c8-0622-45e3-aa39-e609d32b168d').addClass('collapsed')
+            $('#skipped-80c674c8-0622-45e3-aa39-e609d32b168d').removeClass('show')
+            $('#skipped-collapse-80c674c8-0622-45e3-aa39-e609d32b168d').removeClass('show')
+        $('#openAllSkipped').html("Expand All Skipped Tests");
+        break;
+}
+clickCount = clickCount > 1 ? 1 : ++clickCount;
+$(this).data("clickCount", clickCount)
+})
+</script>
+
+<!-- Show/Hide The Failures -->
+
+<script>
+$('#openAllFailed').on('click', function(e) {
+let clickCount = $(this).data("clickCount") || 1
+let failedItemContent
+let failedItemHeading
+switch (clickCount){
+    case 1:
+        $('#openAllFailed').html("Collapse All Failed Tests");
+        break;
+    case 2:
+        $('#openAllFailed').html("Expand All Failed Tests");
+        break;
+}
+clickCount = clickCount > 1 ? 1 : ++clickCount;
+$(this).data("clickCount", clickCount)
+})
+</script>
+
+<!-- Pretty Print the Response Body-->
+
+<script>
+function isJSON(data)
+{
+    var ret = true;
+    try {
+            JSON.parse(data);
+    }catch(e) {
+            ret = false;
+    }
+    return ret;
+}
+
+function isXML(data)
+{
+    return (data.length > 0 && data[0] === '<');
+}
+
+// see https://gist.github.com/sente/1083506/d2834134cd070dbcc08bf42ee27dabb746a1c54d#gistcomment-2254622
+function formatXML(data) {
+    const PADDING = ' '.repeat(2); // set desired indent size here
+    const reg = /(>)(<)(\/*)/g;
+    let pad = 0;
+    xml = data.replace(reg, '$1\r\n$2$3');
+
+    return xml.split('\r\n').map((node, index) => {
+        let indent = 0;
+        if (node.match(/.+<\/\w[^>]*>$/)) {
+            indent = 0;
+        } else if (node.match(/^<\/\w/) && pad > 0) {
+            pad -= 1;
+        } else if (node.match(/^<\w[^>]*[^\/]>.*$/)) {
+            indent = 1;
+        } else {
+            indent = 0;
+        }
+
+        pad += indent;
+        return PADDING.repeat(pad - indent) + node;
+    }).join('\r\n');
+}
+
+$(".prettyPrint").each(function () {
+        var data = $(this).text();
+        // Verify whether data is JSON
+        if(isJSON(data))
+        {
+                obj = JSON.parse(data);
+                data = JSON.stringify(obj, null, 2);
+        }
+        else if(isXML(data)) {
+            data = formatXML(data);
+        }
+        $(this).text(data);
+});
+</script>
+
+
+<!-- Copy Response Body To Clipboard -->
+
+<script>
+    var clipboard = new ClipboardJS('.copyButton');
+
+    clipboard.on('success', function(e) {
+        e.clearSelection();
+        $(".copyButton").addClass("bg-success text-white")
+        e.trigger.textContent = '✔ Copied!';
+        window.setTimeout(function() {
+            $(".copyButton").removeClass("bg-success text-white")
+            e.trigger.textContent = 'Copy to Clipboard';
+        }, 2000);
+    });
+    clipboard.on('error', function(e) {
+        e.clearSelection();
+        $(".copyButton").addClass("bg-danger text-white")
+        e.trigger.textContent = '✗ Not Copied';
+        window.setTimeout(function() {
+            $(".copyButton").removeClass("bg-danger text-white")
+            e.trigger.textContent = 'Copy to Clipboard';
+        }, 2000);
+    });
+
+</script>
+
+<!-- Render the Description Markdown and link in the test failures -->
+
+<script>
+    const remarkable = new Remarkable();
+
+    const descriptions = document.querySelectorAll(".renderMarkdown");
+    descriptions.forEach(description => {
+        description.innerHTML = renderHtmlFromMarkdown(description.textContent);
+    });
+    function renderHtmlFromMarkdown(markdown) {
+        return remarkable.render(trim(markdown));
+    }
+    function trim(string) {
+        return string ? string.replace(/^ +| +$/gm, "") : string;
+    }
+</script>
+
+<!-- Show/Hide The Toggles When Scrolling The Page -->
+
+<script>
+window.onscroll = function() {scrollFunction()};
+
+function scrollFunction() {
+  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+    document.getElementById("topOfRequestsScreen").style.display = "block";
+    document.getElementById("topOfFailuresScreen").style.display = "block";
+    document.getElementById("topOfSkippedScreen").style.display = "block";
+    document.getElementById("openAll").style.display = "none";
+    document.getElementById("openAllRequests").style.display = "none";
+
+
+  } else {
+    document.getElementById("topOfRequestsScreen").style.display = "none";
+    document.getElementById("topOfFailuresScreen").style.display = "none";
+    document.getElementById("topOfSkippedScreen").style.display = "none";
+    document.getElementById("openAll").style.display = "block";
+    document.getElementById("openAllRequests").style.display = "block";
+
+  }
+}
+
+function topFunction() {
+  document.body.scrollTop = 0;
+  document.documentElement.scrollTop = 0;
+}
+</script>
+
+<!-- Creates The Iteration Tabs -->
+
+<script type="text/javascript">
+    "use strict";
+
+window.onload = function () {
+
+  // set display for all blocks of response
+  var allItems = document.querySelectorAll('[class*=iteration-]');
+  allItems.forEach(function(elem){
+    elem.style.display = 'block';
+  });
+
+   
+  let totalIterations = 1;
+   
+
+  let menu = document.querySelector('#execution-menu .nav');
+
+  for(var i = 0; i < totalIterations; i++)
+  {
+    let li = document.createElement('li');
+    li.appendChild(document.createTextNode((i + 1)));
+    li.setAttribute('id', 'iteration-' + i);
+    li.classList.add("custom-tab");
+    li.classList.add("itPassed");
+
+    li.addEventListener('click', function() {
+      //set display to none for all except row
+      let allItems = document.querySelectorAll('[class*=iteration-]:not(.row)');
+      allItems.forEach(function(elem) {
+        elem.style.display = 'none';
+      })
+
+      let allMenus = document.querySelectorAll('[id*=iteration-]');
+      allMenus.forEach(function(elem){
+        elem.style.borderBottom = 'none';
+      })
+
+      this.style.borderBottom = 'solid 3px #032a33';
+
+      let items = document.querySelectorAll("." + this.id + ':not(.row)');
+      items.forEach(function(elem) {
+        elem.style.display = elem.style.display == 'block' ? 'none' : 'block';
+      })
+    });
+    menu.appendChild(li);
+  }
+
+  //shows first tab data
+  document.getElementById('iteration-0').click();
+  document.getElementById('iterationSelected').innerHTML = `Iteration ${document.getElementById('iteration-0').innerHTML} selected`
+
+}
+</script>
+
+<!-- Create the Selected Iteration Label -->
+
+<script>
+$(document).ready(function(){
+    $(function() {
+        $("#iterationList li").click(function() {
+            document.getElementById('iterationSelected').innerHTML = "Iteration " + this.innerHTML + " selected"
+        });
+    });
+});
+</script>
+
+<!-- Filter Action for the Iterations -->
+
+<script>
+$("#filterInput").on("input paste", function() {
+    var value = $(this).val();
+    $("#iterationList li").filter(function() {
+	    $("#showOnlyFailures").data("clickCount") ? $("#showOnlyFailures").click():null;
+        $(this).toggle($(this).text().indexOf(value) > -1)
+    });
+});
+</script>
+
+<!-- Showing the Failed Interations -->
+
+<script>
+$('#showOnlyFailures').on('click', function(e) {
+    let clickCount = $(this).data("clickCount") || 1
+	$("#filterInput").val()!="" && clickCount==1 ? $("#filterInput").val('').trigger('input'): null;
+    let selectedIteration = $('#iterationList li').filter(function () {
+        return $(this).css('border-bottom').indexOf("solid") > -1 && $(this).hasClass('itFailed');
+    });
+    selectedIteration.length || clickCount > 1 ? null : $("#iterationList li.itFailed")[0].click()
+    $("#iterationList li.itPassed").toggle()
+    $("div.bg-success [id*=requests]").parents('[class^="row iteration-"]').toggle();
+    clickCount = clickCount > 1 ? 1 : ++clickCount;
+    clickCount > 1 ? $("#showOnlyFailures").html("Show All Iterations") : $("#showOnlyFailures").html("Show Failed Iterations");
+    $(this).data("clickCount", clickCount)
+})
+</script>
+</body>
+</html>

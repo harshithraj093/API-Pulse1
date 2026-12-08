@@ -1,0 +1,7 @@
+Flask
+requests
+Flask-Login
+Flask-WTF
+python-dotenv
+gunicorn
+prometheus-client

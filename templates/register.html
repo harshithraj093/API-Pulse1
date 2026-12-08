@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | API Pulse</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+            min-height: 100vh;
+        }
+        .navbar {
+            height: 76px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            border-bottom: 1px solid #e7ebf2;
+        }
+        .brand { font-size: 24px; font-weight: bold; color: #173b70; }
+        .brand span { color: #3478e5; }
+        .nav-text { color: #64748b; font-size: 14px; }
+        a { color: #2866c5; text-decoration: none; font-weight: 600; }
+        .main {
+            min-height: calc(100vh - 76px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 20px;
+        }
+        .card {
+            width: 100%;
+            max-width: 460px;
+            background: white;
+            padding: 38px;
+            border: 1px solid #e5eaf1;
+            border-radius: 14px;
+            box-shadow: 0 12px 35px rgba(25,48,80,.07);
+        }
+        .heading { text-align: center; margin-bottom: 28px; }
+        h1 { font-size: 27px; color: #172b4d; margin-bottom: 9px; }
+        .subtitle { color: #718096; font-size: 14px; line-height: 1.6; }
+        .form-group { margin-bottom: 18px; }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #34445c;
+            margin-bottom: 8px;
+        }
+        input {
+            width: 100%;
+            height: 46px;
+            padding: 0 13px;
+            border: 1px solid #d8e0eb;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+        input:focus {
+            outline: none;
+            border-color: #3478e5;
+            box-shadow: 0 0 0 3px rgba(52,120,229,.1);
+        }
+        .note { color: #8995a6; font-size: 11px; margin-top: 7px; }
+        button {
+            width: 100%;
+            height: 47px;
+            border: none;
+            border-radius: 7px;
+            background: #2866c5;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover { background: #1d519f; }
+        .message {
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            text-align: center;
+        }
+        .error { background: #fff0f0; color: #b42318; }
+        .success { background: #e8f7ee; color: #187443; }
+        .bottom { text-align: center; margin-top: 23px; font-size: 13px; color: #718096; }
+        .footer { text-align: center; margin-top: 25px; color: #a0aaba; font-size: 11px; }
+        @media(max-width:480px) {
+            .navbar { padding: 0 20px; }
+            .card { padding: 27px 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="brand">API <span>Pulse</span></div>
+    <div class="nav-text">
+        Already a member? <a href="{{ url_for('login') }}">Sign in</a>
+    </div>
+</header>
+
+<main class="main">
+    <section class="card">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="heading">
+            <h1>Create your account</h1>
+            <p class="subtitle">
+                Get started with API Pulse. Create an account
+                to test and monitor APIs.
+            </p>
+        </div>
+
+        <form action="{{ url_for('register') }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="form-group">
+                <label for="name">Full name</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Enter your full name"
+                       maxlength="80" autocomplete="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email"
+                       placeholder="name@example.com"
+                       maxlength="254" autocomplete="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                       placeholder="Create a password"
+                       minlength="8" maxlength="128"
+                       autocomplete="new-password" required>
+                <p class="note">Use at least 8 characters.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">Confirm password</label>
+                <input type="password" id="confirm_password"
+                       name="confirm_password"
+                       placeholder="Enter your password again"
+                       minlength="8" maxlength="128"
+                       autocomplete="new-password" required>
+            </div>
+
+            <button type="submit">Create account</button>
+        </form>
+
+        <div class="bottom">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Sign in</a>
+        </div>
+
+        <div class="footer">© 2026 API Pulse. All rights reserved.</div>
+    </section>
+</main>
+
+</body>
+</html>

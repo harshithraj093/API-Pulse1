@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Details | API Pulse</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            color: #1e293b;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            background: #101b35;
+            color: white;
+            padding: 30px 22px;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 45px;
+        }
+
+        .brand span {
+            color: #38bdf8;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 14px 16px;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .nav-link.active,
+        .nav-link:hover {
+            background: #243653;
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        h1 {
+            font-size: 27px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-top: 7px;
+        }
+
+        .back-btn {
+            background: #2563eb;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e5eaf1;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 22px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .detail-label {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            font-size: 15px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .pass {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .fail {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .response-box {
+            background: #101827;
+            color: #d1e7ff;
+            border-radius: 9px;
+            padding: 20px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            line-height: 1.7;
+            min-height: 80px;
+        }
+
+        .error-box {
+            background: #fff1f2;
+            color: #be123c;
+            border: 1px solid #fecdd3;
+            border-radius: 8px;
+            padding: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">API <span>Pulse</span></div>
+
+        <a href="{{ url_for('dashboard') }}" class="nav-link">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('dashboard') }}" class="nav-link active">
+            Test Details
+        </a>
+
+        <form action="{{ url_for('logout') }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit"
+                style="width:100%;padding:13px;background:none;border:none;color:#cbd5e1;text-align:left;cursor:pointer;font-size:15px;">
+                Logout
+            </button>
+        </form>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Test Details</h1>
+                <p class="subtitle">Complete information about your API test</p>
+            </div>
+
+            <a href="{{ url_for('dashboard') }}" class="back-btn">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+        <section class="card">
+            <h2>Test Overview</h2>
+
+            <div class="details-grid">
+
+                <div>
+                    <div class="detail-label">Test ID</div>
+                    <div class="detail-value">#{{ test.id }}</div>
+                </div>
+
+                <div>
+                    <div class="detail-label">Test Result</div>
+                    <div class="detail-value">
+                        {% if test.result == 'PASS' %}
+                            <span class="status pass">PASS</span>
+                        {% else %}
+                            <span class="status fail">FAIL</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div>
+                    <div class="detail-label">Request Method</div>
+                    <div class="detail-value">{{ test.method }}</div>
+                </div>
+
+                <div>
+                    <div class="detail-label">Status Code</div>
+                    <div class="detail-value">
+                        {{ test.status_code if test.status_code is not none else 'N/A' }}
+                    </div>
+                </div>
+
+                <div>
+                    <div class="detail-label">Response Time</div>
+                    <div class="detail-value">
+                        {% if test.response_time is not none %}
+                            {{ test.response_time }} ms
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div>
+                    <div class="detail-label">Created At</div>
+                    <div class="detail-value">{{ test.created_at or 'N/A' }}</div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>API Request URL</h2>
+            <div class="response-box">{{ test.url }}</div>
+        </section>
+
+        <section class="card">
+            <h2>API Response Body</h2>
+
+            <pre class="response-box">{% if test.response_body %}{{ test.response_body }}{% else %}No response body available.{% endif %}</pre>
+        </section>
+
+        {% if test.error_message %}
+        <section class="card">
+            <h2>Error Information</h2>
+            <div class="error-box">{{ test.error_message }}</div>
+        </section>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

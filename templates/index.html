@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>API Pulse | Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f6fa;
+            color: #263247;
+        }
+
+        /* FIXED SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 250px;
+            background: #17243b;
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 750;
+            margin-bottom: 45px;
+            padding-left: 8px;
+        }
+
+        .logo span {
+            color: #57a5ff;
+        }
+
+        .nav-title {
+            color: #91a1b9;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin: 12px 10px;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 14px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            color: #d9e2f0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-item.active,
+        .nav-item:hover {
+            background: #29466d;
+            color: white;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid #394961;
+            padding-top: 22px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-email {
+            color: #aab8ca;
+            font-size: 12px;
+            margin-top: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .logout-btn {
+            width: 100%;
+            margin-top: 18px;
+            padding: 12px;
+            border: none;
+            border-radius: 7px;
+            background: #d94b52;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #bd343b;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+            padding: 35px 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 28px;
+            color: #1d2b42;
+        }
+
+        .subtitle {
+            color: #7d899b;
+            font-size: 14px;
+            margin-top: 7px;
+        }
+
+        /* FLASH MESSAGES */
+
+        .flash {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background: #e8f6ed;
+            color: #197443;
+        }
+
+        /* STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 11px;
+            border: 1px solid #edf0f5;
+            box-shadow: 0 3px 12px rgba(30, 50, 80, 0.04);
+        }
+
+        .stat-label {
+            color: #7b8798;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .stat-value {
+            font-size: 29px;
+            font-weight: 700;
+            color: #24344e;
+        }
+
+        /* PANELS */
+
+        .panel {
+            background: white;
+            border: 1px solid #edf0f5;
+            border-radius: 11px;
+            padding: 27px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(30, 50, 80, 0.04);
+        }
+
+        .panel-heading {
+            font-size: 19px;
+            font-weight: 650;
+            margin-bottom: 23px;
+            color: #263750;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #43516a;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce2eb;
+            border-radius: 7px;
+            background: white;
+            font-size: 14px;
+            color: #29364a;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #4387e8;
+            box-shadow: 0 0 0 3px rgba(67, 135, 232, 0.10);
+        }
+
+        textarea {
+            min-height: 125px;
+            resize: vertical;
+            font-family: Consolas, monospace;
+        }
+
+        .run-btn {
+            background: #2867d8;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 7px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .run-btn:hover {
+            background: #1c53b7;
+        }
+
+        .run-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* RESPONSE */
+
+        .response-box {
+            display: none;
+            margin-top: 25px;
+            background: #f7f9fc;
+            border: 1px solid #e5eaf1;
+            border-radius: 9px;
+            padding: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .response-box h3 {
+            margin-bottom: 15px;
+        }
+
+        .response-info {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .response-box pre {
+            background: #edf1f7;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 7px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .error-text {
+            color: #c03939;
+            margin-top: 10px;
+            white-space: pre-wrap;
+        }
+
+        /* HISTORY TABLE */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        thead {
+            background: #f5f7fb;
+        }
+
+        th {
+            color: #65738a;
+            font-size: 12px;
+            font-weight: 650;
+            text-align: left;
+            padding: 15px 13px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px 13px;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .url-cell {
+            max-width: 260px;
+            overflow-wrap: anywhere;
+        }
+
+        .method {
+            font-weight: 700;
+            color: #315d9e;
+        }
+
+        .status-pass {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #e5f6eb;
+            color: #16804a;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        .status-fail {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #fdebec;
+            color: #c13b43;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        .details-link {
+            color: #2867d8;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .details-link:hover {
+            text-decoration: underline;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 35px;
+            color: #8994a5;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .main {
+                padding: 28px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                min-height: 0;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 20px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px 14px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .stat-value {
+                font-size: 23px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LEFT SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            API <span>Pulse</span>
+        </div>
+
+        <p class="nav-title">MAIN MENU</p>
+
+        <a href="{{ url_for('dashboard') }}" class="nav-item active">
+            Dashboard
+        </a>
+
+        <a href="#api-tester" class="nav-item">
+            API Testing
+        </a>
+
+        <a href="#test-history" class="nav-item">
+            Test History
+        </a>
+
+        <a href="{{ url_for('newman_report') }}" class="nav-item" target="_blank" rel="noopener">
+            Newman Report
+        </a>
+
+        <div class="sidebar-bottom">
+
+            <div class="user-name">
+                {{ current_user.name }}
+            </div>
+
+            <div class="user-email">
+                {{ current_user.email }}
+            </div>
+
+            <form action="{{ url_for('logout') }}" method="POST">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard</h1>
+
+                <p class="subtitle">
+                    Monitor, test and manage your API endpoints.
+                </p>
+            </div>
+
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="flash">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p class="stat-label">Total API Tests</p>
+                <h2 class="stat-value">{{ total_tests }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Successful Tests</p>
+                <h2 class="stat-value">{{ successful_tests }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Failed Tests</p>
+                <h2 class="stat-value">{{ failed_tests }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Average Response Time</p>
+                <h2 class="stat-value">{{ avg_response_time }}s</h2>
+            </div>
+
+        </section>
+
+
+        <!-- API TESTING -->
+
+        <section class="panel" id="api-tester">
+
+            <h2 class="panel-heading">API Testing Tool</h2>
+
+            <div class="form-group">
+
+                <label for="method">HTTP Method</label>
+
+                <select id="method">
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="apiUrl">API Endpoint URL</label>
+
+                <input
+                    type="url"
+                    id="apiUrl"
+                    placeholder="https://jsonplaceholder.typicode.com/posts"
+                >
+
+            </div>
+
+            <div class="form-group"
+                 id="bodyGroup"
+                 style="display: none;">
+
+                <label for="requestBody">JSON Request Body</label>
+
+                <textarea id="requestBody"
+                    placeholder='{"title":"API Pulse Test","body":"Testing POST","userId":1}'></textarea>
+
+            </div>
+
+            <button class="run-btn"
+                    id="runBtn"
+                    type="button"
+                    onclick="runApiTest()">
+                Run API Test
+            </button>
+
+
+            <!-- API RESPONSE -->
+
+            <div class="response-box" id="responseBox">
+
+                <h3>Test Response</h3>
+
+                <p class="response-info">
+                    <strong>Status Code:</strong>
+                    <span id="statusCode">-</span>
+                </p>
+
+                <p class="response-info">
+                    <strong>Response Time:</strong>
+                    <span id="responseTime">-</span>
+                </p>
+
+                <p class="response-info">
+                    <strong>Result:</strong>
+                    <span id="testResult">-</span>
+                </p>
+
+                <p class="error-text" id="errorMessage"></p>
+
+                <h4>Response Body</h4>
+
+                <pre id="responseBody"></pre>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT TEST HISTORY -->
+
+        <section class="panel" id="test-history">
+
+            <h2 class="panel-heading">Recent Test History</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>API URL</th>
+                            <th>METHOD</th>
+                            <th>STATUS CODE</th>
+                            <th>RESPONSE TIME</th>
+                            <th>RESULT</th>
+                            <th>ACTION</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for test in tests %}
+
+                        <tr>
+
+                            <td class="url-cell">
+                                {{ test.url }}
+                            </td>
+
+                            <td class="method">
+                                {{ test.method }}
+                            </td>
+
+                            <td>
+                                {{ test.status_code if test.status_code is not none else "N/A" }}
+                            </td>
+
+                            <td>
+                                {% if test.response_time is not none %}
+                                    {{ test.response_time }} sec
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </td>
+
+                            <td>
+
+                                {% if test.result == "PASS" %}
+
+                                    <span class="status-pass">PASS</span>
+
+                                {% else %}
+
+                                    <span class="status-fail">FAIL</span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <a class="details-link"
+                                   href="{{ url_for('test_details', test_id=test.id) }}">
+                                    View Details
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="6" class="empty-message">
+                                No test records found for this account.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const methodSelect = document.getElementById("method");
+        const bodyGroup = document.getElementById("bodyGroup");
+
+        methodSelect.addEventListener("change", function () {
+
+            bodyGroup.style.display =
+                this.value === "POST" ? "block" : "none";
+
+        });
+
+
+        async function runApiTest() {
+
+            const method = methodSelect.value;
+
+            const url = document.getElementById("apiUrl").value.trim();
+
+            const requestBody =
+                document.getElementById("requestBody").value.trim();
+
+            const runBtn = document.getElementById("runBtn");
+
+            const responseBox =
+                document.getElementById("responseBox");
+
+            const csrfToken = document.querySelector(
+                'meta[name="csrf-token"]'
+            ).getAttribute("content");
+
+
+            if (!url) {
+                alert("Please enter an API URL.");
+                return;
+            }
+
+
+            const payload = {
+                method: method,
+                url: url
+            };
+
+
+            if (method === "POST" && requestBody) {
+
+                try {
+
+                    payload.body = JSON.parse(requestBody);
+
+                } catch (error) {
+
+                    alert("Please enter valid JSON.");
+                    return;
+
+                }
+
+            }
+
+
+            runBtn.disabled = true;
+            runBtn.textContent = "Testing...";
+
+            responseBox.style.display = "block";
+
+            document.getElementById("statusCode").textContent =
+                "Testing...";
+
+            document.getElementById("responseTime").textContent =
+                "Testing...";
+
+            document.getElementById("testResult").textContent =
+                "Testing...";
+
+            document.getElementById("responseBody").textContent = "";
+
+            document.getElementById("errorMessage").textContent = "";
+
+
+            try {
+
+                const response = await fetch("/api/run", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": csrfToken
+                    },
+
+                    body: JSON.stringify(payload)
+
+                });
+
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+
+                    document.getElementById("testResult").textContent =
+                        "ERROR";
+
+                    document.getElementById("errorMessage").textContent =
+                        data.error || "API testing failed.";
+
+                    return;
+
+                }
+
+
+                document.getElementById("statusCode").textContent =
+                    data.status_code ?? "N/A";
+
+                document.getElementById("responseTime").textContent =
+                    data.response_time + " seconds";
+
+                document.getElementById("testResult").textContent =
+                    data.result;
+
+                document.getElementById("testResult").style.color =
+                    data.result === "PASS" ? "#16804a" : "#c13b43";
+
+                document.getElementById("errorMessage").textContent =
+                    data.error_message || "";
+
+                document.getElementById("responseBody").textContent =
+                    data.response_body || "No response body available.";
+
+
+                // Refresh the dashboard after the test is saved.
+
+                setTimeout(function () {
+                    window.location.reload();
+                }, 1200);
+
+
+            } catch (error) {
+
+                document.getElementById("testResult").textContent =
+                    "ERROR";
+
+                document.getElementById("errorMessage").textContent =
+                    "Unable to communicate with API Pulse server.";
+
+            } finally {
+
+                runBtn.disabled = false;
+                runBtn.textContent = "Run API Test";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
